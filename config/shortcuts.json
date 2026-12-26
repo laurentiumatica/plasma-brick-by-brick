@@ -1,0 +1,152 @@
+{
+  "KrohnkiteCascadeLayout": [],
+  "KrohnkiteRotate": [],
+  "KrohnkiteFocusLeft": [
+    {
+      "keys": "Meta+H",
+      "code": 268435528
+    }
+  ],
+  "KrohnkiteFocusPrev": [
+    {
+      "keys": "Meta+,",
+      "code": 268435500
+    }
+  ],
+  "KrohnkiteQuarterLayout": [],
+  "KrohnkitePreviousLayout": [
+    {
+      "keys": "Meta+|",
+      "code": 268435580
+    }
+  ],
+  "KrohnkiteMeta": [],
+  "KrohnkiteShrinkWidth": [
+    {
+      "keys": "Meta+Ctrl+H",
+      "code": 335544392
+    }
+  ],
+  "KrohnkiteLowerSurfaceCapacity": [],
+  "Window Quick Tile Right": [],
+  "KrohnkiteBTreeLayout": [],
+  "KrohnkiteSpreadLayout": [],
+  "KrohnkiteShiftRight": [
+    {
+      "keys": "Meta+Right",
+      "code": 285212692
+    },
+    {
+      "keys": "Meta+Shift+L",
+      "code": 301989964
+    }
+  ],
+  "KrohnkiteDecrease": [],
+  "KrohnkiteColumnsLayout": [],
+  "KrohnkiteLayoutChooser": [],
+  "KrohnkiteIncrease": [],
+  "KrohnkiteShrinkHeight": [
+    {
+      "keys": "Meta+Ctrl+K",
+      "code": 335544395
+    }
+  ],
+  "KrohnkiteGrowHeight": [
+    {
+      "keys": "Meta+Ctrl+J",
+      "code": 335544394
+    }
+  ],
+  "KrohnkiteNextLayout": [
+    {
+      "keys": "Meta+\\",
+      "code": 268435548
+    }
+  ],
+  "KrohnkiteRotatePart": [],
+  "KrohnkiteSetMaster": [
+    {
+      "keys": "Meta+Return",
+      "code": 285212676
+    }
+  ],
+  "Window Quick Tile Top": [],
+  "KrohnkiteSpiralLayout": [],
+  "KrohnkiteTileLayout": [],
+  "KrohnkiteFloatAll": [
+    {
+      "keys": "Meta+Shift+F",
+      "code": 301989958
+    }
+  ],
+  "KrohnkiteFocusRight": [],
+  "KrohnkiteStackedLayout": [],
+  "KrohnkiteShiftLeft": [
+    {
+      "keys": "Meta+Left",
+      "code": 285212690
+    },
+    {
+      "keys": "Meta+Shift+H",
+      "code": 301989960
+    }
+  ],
+  "KrohnkiteToggleFloat": [
+    {
+      "keys": "Meta+F",
+      "code": 268435526
+    }
+  ],
+  "KrohnkiteMonocleLayout": [
+    {
+      "keys": "Meta+M",
+      "code": 268435533
+    }
+  ],
+  "KrohnkiteShiftUp": [
+    {
+      "keys": "Meta+Up",
+      "code": 285212691
+    },
+    {
+      "keys": "Meta+Shift+K",
+      "code": 301989963
+    }
+  ],
+  "Window Quick Tile Left": [],
+  "KrohnkiteRaiseSurfaceCapacity": [],
+  "KrohnkiteFocusNext": [],
+  "KrohnkiteTreeColumnLayout": [],
+  "Window Quick Tile Bottom": [],
+  "KrohnkiteFloatingLayout": [],
+  "KrohnkiteStairLayout": [],
+  "KrohnkiteShiftDown": [
+    {
+      "keys": "Meta+Shift+J",
+      "code": 301989962
+    },
+    {
+      "keys": "Meta+Down",
+      "code": 285212693
+    }
+  ],
+  "KrohnkitegrowWidth": [
+    {
+      "keys": "Meta+Ctrl+L",
+      "code": 335544396
+    }
+  ],
+  "KrohnkiteFocusUp": [
+    {
+      "keys": "Meta+K",
+      "code": 268435531
+    }
+  ],
+  "KrohnkitetoggleDock": [],
+  "KrohnkiteFocusDown": [
+    {
+      "keys": "Meta+J",
+      "code": 268435530
+    }
+  ]
+}

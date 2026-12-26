@@ -1,0 +1,266 @@
+[
+  {
+    "name": "monitor-top",
+    "screen": 0,
+    "location": "top",
+    "height": 44,
+    "colorizer": "colorizer-monitor-top.json",
+    "widgets": [
+      {
+        "type": "local.brickclock",
+        "config": {
+          "fontSize": "12"
+        }
+      },
+      {
+        "type": "org.kde.plasma.kickoff",
+        "config": {
+          "icon": "",
+          "menuLabel": "[ ⏻ ]"
+        }
+      },
+      {
+        "type": "local.panelbricks",
+        "config": {
+          "metric": "network"
+        }
+      },
+      {
+        "type": "local.panelbricks",
+        "config": {
+          "metric": "bluetooth"
+        }
+      },
+      {
+        "type": "local.panelbricks",
+        "config": {
+          "metric": "microphone"
+        }
+      },
+      {
+        "type": "local.panelbricks",
+        "config": {
+          "metric": "cpu"
+        }
+      },
+      {
+        "type": "local.panelbricks",
+        "config": {
+          "metric": "memory"
+        }
+      },
+      {
+        "type": "org.kde.plasma.marginsseparator",
+        "config": {}
+      },
+      {
+        "type": "org.kde.plasma.panelspacer",
+        "config": {}
+      },
+      {
+        "type": "org.kde.plasma.panelspacer",
+        "config": {}
+      },
+      {
+        "type": "local.panelbricks",
+        "config": {
+          "metric": "volume"
+        }
+      },
+      {
+        "type": "local.panelbricks",
+        "config": {
+          "metric": "brightness"
+        }
+      },
+      {
+        "type": "local.panelbricks",
+        "config": {
+          "metric": "battery"
+        }
+      },
+      {
+        "type": "local.panelbricks",
+        "config": {
+          "metric": "notifications"
+        }
+      },
+      {
+        "type": "org.kde.plasma.systemtray",
+        "config": {
+          "hiddenItems": "org.kde.kdeconnect,org.kde.plasma.vault,org.kde.plasma.battery,org.kde.plasma.brightness,org.kde.plasma.networkmanagement,org.kde.plasma.cameraindicator,org.kde.plasma.clipboard,org.kde.plasma.devicenotifier,org.kde.plasma.manage-inputmethod,org.kde.plasma.mediacontroller,org.kde.plasma.notifications,org.kde.plasma.dwellclicker,org.kde.plasma.keyboardlayout,org.kde.plasma.printmanager,org.kde.plasma.keyboardindicator,org.kde.plasma.weather,org.kde.kscreen,org.kde.plasma.volume,org.kde.plasma.bluetooth"
+        }
+      }
+    ]
+  },
+  {
+    "name": "monitor-dock",
+    "screen": 0,
+    "location": "bottom",
+    "height": 44,
+    "colorizer": "colorizer-monitor-dock.json",
+    "widgets": [
+      {
+        "type": "local.deskbricks",
+        "config": {}
+      },
+      {
+        "type": "org.kde.plasma.panelspacer",
+        "config": {}
+      },
+      {
+        "type": "org.kde.plasma.icontasks",
+        "config": {
+          "fill": "false",
+          "iconSpacing": "3",
+          "indicateAudioStreams": "false",
+          "launchers": "applications:systemsettings.desktop,applications:org.kde.discover.desktop,preferred://filemanager,preferred://browser,applications:com.anthropic.Claude.desktop"
+        }
+      },
+      {
+        "type": "org.kde.plasma.panelspacer",
+        "config": {}
+      },
+      {
+        "type": "local.mediabricks",
+        "config": {}
+      },
+      {
+        "type": "org.kde.plasma.marginsseparator",
+        "config": {}
+      }
+    ]
+  },
+  {
+    "name": "laptop-top",
+    "screen": 1,
+    "location": "top",
+    "height": 44,
+    "colorizer": "colorizer-laptop-top.json",
+    "widgets": [
+      {
+        "type": "local.brickclock",
+        "config": {
+          "fontSize": "10"
+        }
+      },
+      {
+        "type": "org.kde.plasma.kickoff",
+        "config": {
+          "icon": "",
+          "menuLabel": "[ ⏻ ]"
+        }
+      },
+      {
+        "type": "local.panelbricks",
+        "config": {
+          "metric": "network"
+        }
+      },
+      {
+        "type": "local.panelbricks",
+        "config": {
+          "metric": "bluetooth"
+        }
+      },
+      {
+        "type": "local.panelbricks",
+        "config": {
+          "metric": "microphone"
+        }
+      },
+      {
+        "type": "local.panelbricks",
+        "config": {
+          "metric": "cpu"
+        }
+      },
+      {
+        "type": "local.panelbricks",
+        "config": {
+          "metric": "memory"
+        }
+      },
+      {
+        "type": "org.kde.plasma.marginsseparator",
+        "config": {}
+      },
+      {
+        "type": "org.kde.plasma.panelspacer",
+        "config": {}
+      },
+      {
+        "type": "org.kde.plasma.panelspacer",
+        "config": {}
+      },
+      {
+        "type": "local.panelbricks",
+        "config": {
+          "metric": "volume"
+        }
+      },
+      {
+        "type": "local.panelbricks",
+        "config": {
+          "metric": "brightness"
+        }
+      },
+      {
+        "type": "local.panelbricks",
+        "config": {
+          "metric": "battery"
+        }
+      },
+      {
+        "type": "local.panelbricks",
+        "config": {
+          "metric": "notifications"
+        }
+      },
+      {
+        "type": "org.kde.plasma.systemtray",
+        "config": {
+          "hiddenItems": "org.kde.kdeconnect,org.kde.plasma.vault,org.kde.plasma.battery,org.kde.plasma.brightness,org.kde.plasma.networkmanagement,org.kde.plasma.cameraindicator,org.kde.plasma.clipboard,org.kde.plasma.devicenotifier,org.kde.plasma.manage-inputmethod,org.kde.plasma.mediacontroller,org.kde.plasma.notifications,org.kde.plasma.dwellclicker,org.kde.plasma.keyboardlayout,org.kde.plasma.printmanager,org.kde.plasma.keyboardindicator,org.kde.plasma.weather,org.kde.kscreen,org.kde.plasma.volume,org.kde.plasma.bluetooth"
+        }
+      }
+    ]
+  },
+  {
+    "name": "laptop-dock",
+    "screen": 1,
+    "location": "bottom",
+    "height": 44,
+    "colorizer": "colorizer-laptop-dock.json",
+    "widgets": [
+      {
+        "type": "local.deskbricks",
+        "config": {}
+      },
+      {
+        "type": "org.kde.plasma.panelspacer",
+        "config": {}
+      },
+      {
+        "type": "org.kde.plasma.icontasks",
+        "config": {
+          "fill": "false",
+          "iconSpacing": "3",
+          "indicateAudioStreams": "false",
+          "launchers": "applications:systemsettings.desktop,applications:org.kde.discover.desktop,preferred://filemanager,preferred://browser,applications:com.anthropic.Claude.desktop"
+        }
+      },
+      {
+        "type": "org.kde.plasma.panelspacer",
+        "config": {}
+      },
+      {
+        "type": "local.mediabricks",
+        "config": {}
+      },
+      {
+        "type": "org.kde.plasma.marginsseparator",
+        "config": {}
+      }
+    ]
+  }
+]

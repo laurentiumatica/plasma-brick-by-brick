@@ -1,0 +1,69 @@
+{
+  "Effect-better-blur-dx": {
+    "BlurDecorations": "true",
+    "BlurMatching": "false",
+    "BlurNonMatching": "true",
+    "BlurStrength": "12",
+    "CornerRadius": "4",
+    "NoiseStrength": "2",
+    "Saturation": "174",
+    "WindowClasses": "xwaylandvideobridge\nplasmashell"
+  },
+  "Round-Corners": {
+    "ActiveOutlineAlpha": "255",
+    "DisableOutlineMaximize": "false",
+    "DisableOutlineTile": "false",
+    "DisableRoundMaximize": "false",
+    "DisableRoundTile": "false",
+    "Exclusions": "xwaylandvideobridge,plasmashell",
+    "InactiveCornerRadius": "4",
+    "InactiveOuterOutlineThickness": "0",
+    "InactiveOutlineAlpha": "255",
+    "InactiveOutlineColor": "240,140,27",
+    "InactiveOutlineThickness": "1.65",
+    "InactiveSecondOutlineThickness": "0",
+    "OuterOutlineThickness": "0",
+    "OutlineColor": "240,140,27",
+    "OutlineThickness": "1.65",
+    "SecondOutlineThickness": "0",
+    "Size": "4",
+    "UseSquircleShape": "false"
+  },
+  "Script-krohnkite": {
+    "binaryTreeLayoutEnabled": "true",
+    "binaryTreeLayoutOrder": "2",
+    "cascadeLayoutEnabled": "false",
+    "columnsLayoutEnabled": "false",
+    "dockBorderColor": "240,140,27,230",
+    "dockFrameColor": "240,140,27,77",
+    "floatingLayoutEnabled": "true",
+    "floatingLayoutOrder": "3",
+    "monocleLayoutEnabled": "false",
+    "quarterLayoutEnabled": "true",
+    "quarterLayoutOrder": "1",
+    "screenGapBetween": "4",
+    "screenGapBottom": "4",
+    "screenGapLeft": "4",
+    "screenGapRight": "4",
+    "screenGapTop": "4",
+    "spiralLayoutEnabled": "false",
+    "spreadLayoutEnabled": "false",
+    "srfOvercapacityMode": "1",
+    "stackedLayoutEnabled": "false",
+    "stairLayoutEnabled": "false",
+    "threeColumnLayoutEnabled": "false",
+    "tileLayoutEnabled": "false"
+  },
+  "Script-evengaps": {
+    "Gap": "4"
+  },
+  "Plugins": {
+    "better_blur_dxEnabled": "true",
+    "blurEnabled": "false",
+    "evengapsEnabled": "true",
+    "krohnkiteEnabled": "true",
+    "kwin4_effect_shapecornersEnabled": "true",
+    "magiclampEnabled": "true",
+    "squashEnabled": "false"
+  }
+}
