@@ -1,5 +1,7 @@
 # Orange Bricks
 
+![The Orange Bricks desktop: top panel, three tiled windows and dock, all with orange outlines](docs/screenshot.png)
+
 A KDE Plasma 6 setup where everything sits in orange-outlined "bricks" with `[ brackets ]`: the top panel, the dock, and every window. Inspired by PewDiePie's Linux theme.
 
 - **Top panel:** clock, power button, network, Bluetooth, microphone, CPU, RAM, volume, brightness, battery, notifications, tray
