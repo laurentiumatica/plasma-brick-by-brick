@@ -20,7 +20,7 @@ PlasmoidItem {
         property string icon
         height: parent.height
         contentWidth: 16
-        Kirigami.Icon { anchors.centerIn: parent; width: 16; height: 16; source: parent.parent.icon; isMask: true; color: Plasmoid.configuration.accent }
+        Kirigami.Icon { anchors.centerIn: parent; width: 16; height: 16; source: parent.parent.icon; isMask: true; color: Kirigami.Theme.focusColor }
     }
     fullRepresentation: Item {
         Layout.minimumWidth: row.implicitWidth
@@ -34,7 +34,7 @@ PlasmoidItem {
                 height: parent.height
                 contentWidth: Math.min(Plasmoid.configuration.maxTitleWidth, Math.ceil(tm.advanceWidth) + 2)
                 onClicked: if (root.player?.canRaise) root.player.Raise()
-                PC3.Label { id: lbl; anchors.fill: parent; verticalAlignment: Text.AlignVCenter; text: root.title; textFormat: Text.PlainText; elide: Text.ElideRight; color: Plasmoid.configuration.accent }
+                PC3.Label { id: lbl; anchors.fill: parent; verticalAlignment: Text.AlignVCenter; text: root.title; textFormat: Text.PlainText; elide: Text.ElideRight; color: Kirigami.Theme.focusColor }
                 TextMetrics { id: tm; font: lbl.font; text: root.title }
             }
             Button { icon: "media-skip-backward"; dimmed: !(root.player?.canGoPrevious ?? false); onClicked: if (!dimmed) root.player.Previous() }

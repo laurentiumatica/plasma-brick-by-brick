@@ -12,7 +12,7 @@ PlasmoidItem {
     readonly property bool ready: src !== null && src.available
     readonly property int pct: ready ? Math.max(0, Math.min(100, Math.round(src.percent))) : 0
     readonly property color fill: !ready || src.dimmed ? Kirigami.Theme.disabledTextColor
-                                 : src.warning ? Kirigami.Theme.negativeTextColor : Plasmoid.configuration.accent
+                                 : src.warning ? Kirigami.Theme.negativeTextColor : Kirigami.Theme.focusColor
 
     readonly property bool button: src !== null && src.button
     preferredRepresentation: fullRepresentation

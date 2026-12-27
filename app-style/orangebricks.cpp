@@ -226,6 +226,18 @@ private:
         return option->state & (State_Sunken | State_On) ? 0.34 : option->state & State_MouseOver ? 0.16 : 0.0;
     }
 
+    static bool hasRoomForBrackets(const QStyleOptionButton *button)
+    {
+        if (button->text.isEmpty()) {
+            return false;
+        }
+        int contents = button->fontMetrics.size(Qt::TextShowMnemonic, button->text).width();
+        if (!button->icon.isNull()) {
+            contents += button->iconSize.width() + 4;
+        }
+        return button->rect.width() >= std::max(48, contents + 24);
+    }
+
     static void drawButton(const QStyleOption *option, QPainter *painter)
     {
         const auto button = qstyleoption_cast<const QStyleOptionButton *>(option);
@@ -236,7 +248,7 @@ private:
         const QColor color = controlColor(option);
         const bool marked = button && (option->state & State_HasFocus || button->features & QStyleOptionButton::DefaultButton);
         drawFrame(painter, QRectF(option->rect).adjusted(1, 1, -1, -1), color, 3, faded(accentColor(), alpha == 0 && marked ? 0.1 : alpha));
-        if (button && !button->text.isEmpty() && option->rect.width() >= 48 && !(button->features & QStyleOptionButton::HasMenu)) {
+        if (button && hasRoomForBrackets(button) && !(button->features & QStyleOptionButton::HasMenu)) {
             inPixels(painter, QRectF(option->rect).adjusted(1, 1, -1, -1), [&](const QRectF &r, auto px) {
                 painter->setRenderHint(QPainter::Antialiasing, false);
                 const int t = int(px(1.2)), hook = int(px(3.5)), x = int(px(5));

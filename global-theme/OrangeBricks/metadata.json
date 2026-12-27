@@ -1,0 +1,17 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [{ "Name": "laurentiumatica" }],
+        "Description": "Everything in outlined bricks with [ brackets ], in the accent colour you choose",
+        "Id": "OrangeBricks",
+        "License": "GPL-3.0-or-later",
+        "Name": "Orange Bricks",
+        "Version": "1.0",
+        "Website": "https://github.com/laurentiumatica/plasma-orange-bricks"
+    },
+    "X-KPackage-Dependencies": [
+        "kns://plasmoids.knsrc/api.kde-look.org/2130967",
+        "kns://icons.knsrc/api.kde-look.org/2303161"
+    ],
+    "X-Plasma-APIVersion": "2"
+}

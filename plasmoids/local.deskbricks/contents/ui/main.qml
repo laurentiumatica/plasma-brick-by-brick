@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PC3
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
@@ -31,7 +32,7 @@ PlasmoidItem {
                     contentWidth: 14
                     current: modelData === info.currentDesktop
                     onClicked: root.go(index + 1)
-                    PC3.Label { anchors.centerIn: parent; text: brick.index + 1; color: Plasmoid.configuration.accent; font.bold: true }
+                    PC3.Label { anchors.centerIn: parent; text: brick.index + 1; color: Kirigami.Theme.focusColor; font.bold: true }
                     PlasmaCore.ToolTipArea { anchors.fill: parent; mainText: info.desktopNames[brick.index] ?? "" }
                 }
             }

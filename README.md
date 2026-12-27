@@ -46,11 +46,23 @@ Some parts need extra packages. Without them the rest still works:
 ```sh
 ./install.sh            # everything except the panels
 ./install.sh --panels   # also adds the four panels
+./install.sh --pick     # only installs the parts, so you can choose them in System Settings
 ```
 
 The script first copies your current settings to `~/.config/orange-bricks-backup-<date>`. Anything missing from the list above is skipped with a warning. Log out and back in afterwards.
 
 `--panels` adds new panels and leaves yours alone, so remove the old ones yourself. Running it twice adds them twice.
+
+## Use it as a global theme
+
+After `./install.sh --pick`, log out and back in. Then in **System Settings > Colours & Themes**:
+
+- **Global Theme > Orange Bricks** applies everything at once. Tick the desktop layout option to get the panels too; this replaces your current panels.
+- Or choose single parts on their own pages: **Colours**, **Application Style**, **Plasma Style**, **Icons** (YAMIS), **Splash Screen**. The wallpaper is on the **Wallpaper** page.
+
+The first install fetches Panel Colorizer and the YAMIS icons from the KDE Store. Window borders, blur, tiling and shortcuts can't be part of a KDE global theme, so those need `./install.sh`.
+
+`tools/package.sh` packs each part into `dist/`, for the KDE Store or for "Install from File". The application style is compiled, so it always needs the installer.
 
 ## Adjust it to your screens
 
@@ -74,7 +86,8 @@ The full list is in `config/shortcuts.json`. Keys already used by something else
 
 ## Good to know
 
-- **Colour:** the installer sets orange (`#ffaa00`) only if you haven't chosen an accent colour yet.
+- **Colour:** the theme is orange (`#ffaa00`) until you choose an accent colour. If you already have one, it uses that.
+- **Terminals** can have their own transparency on top of the 85/75. In Konsole, set the colour scheme's transparency to 0% to match the other windows.
 - **Copying a panel** to another screen works: the copy fixes its own colours and sizes after a second or two.
 - **Music bars** move while a media player is playing. A small background service reads what your speakers play, not the microphone, and saves nothing. To turn it off: `systemctl --user disable --now orange-bricks-visualiser.service`.
 - **After a big Qt update,** run `app-style/build.sh` again if apps go back to the normal Breeze look.
@@ -89,6 +102,7 @@ The full list is in `config/shortcuts.json`. Keys already used by something else
 | `kwin-scripts/evengaps/` | keeps a gap around maximized windows |
 | `kwin-effects/bricktiles/` | windows glide when the tiling changes |
 | `desktoptheme/OrangeBricks/` | Plasma style: dock bricks, popups, buttons, sliders |
+| `global-theme/`, `wallpapers/` | the global theme with its splash screen, and the wallpaper |
 | `color-schemes/` | dark colours without separator lines |
 | `app-style/` | the style for KDE apps such as Dolphin (C++) |
 | `session/` | helpers that sync the accent colour and feed the music bars |
@@ -98,4 +112,4 @@ The full list is in `config/shortcuts.json`. Keys already used by something else
 
 ## Licence
 
-The widgets and scripts are GPL-3.0-or-later (see `COPYING`). `kwin-effects/bricktiles` is based on `kwin4_effect_geometry_change` by Peter Fajdiga (GPL-3.0). `desktoptheme/OrangeBricks` and the colour scheme are based on KDE's Breeze and are LGPL.
+The widgets and scripts are GPL-3.0-or-later (see `COPYING`). `kwin-effects/bricktiles` is based on `kwin4_effect_geometry_change` by Peter Fajdiga (GPL-3.0). `desktoptheme/OrangeBricks` and the colour scheme are based on KDE's Breeze and are LGPL. The wallpaper is CC-BY-SA-4.0.

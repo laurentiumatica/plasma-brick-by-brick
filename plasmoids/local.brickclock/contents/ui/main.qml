@@ -17,7 +17,7 @@ PlasmoidItem {
     PlasmaClock.Clock { id: clock }
 
     component Part: PC3.Label {
-        color: Plasmoid.configuration.accent
+        color: Kirigami.Theme.focusColor
         font.family: Plasmoid.configuration.fontFamily
         font.pointSize: Plasmoid.configuration.fontSize
         font.bold: true

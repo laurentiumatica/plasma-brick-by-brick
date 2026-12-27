@@ -1,0 +1,6 @@
+[Misc]
+Name=Orange Bricks
+Comment=Breeze with buttons, fields and menus drawn as bricks
+
+[KDE]
+WidgetStyle=OrangeBricks
