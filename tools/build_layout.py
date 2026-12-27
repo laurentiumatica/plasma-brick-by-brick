@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "global-theme/OrangeBricks/contents/layouts/org.kde.plasma.desktop-layout.js"
+OUT = ROOT / "global-theme/BrickByBrick/contents/layouts/org.kde.plasma.desktop-layout.js"
 parts = ["// Made by tools/build_layout.py\n", (ROOT / "tools/add_panel.js").read_text()]
 names = {"topPanel": "monitor-top", "dockPanel": "monitor-dock"}  # the widgets fit the sizes to each screen themselves
 specs = {s["name"]: s for s in json.loads((ROOT / "panels/panels.json").read_text())}

@@ -1,2 +1,2 @@
-/* Orange Bricks: square corners here, so the window effect rounds every app the same way */
+/* Brick by Brick: square corners here, so the window effect rounds every app the same way */
 decoration, .titlebar, headerbar, window, window.csd, .background.csd { border-radius: 0; }

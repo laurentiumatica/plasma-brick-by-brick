@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the brick versions of Breeze's popup, button, field and slider graphics into the OrangeBricks theme.
+"""Writes the brick versions of Breeze's popup, button, field and slider graphics into the BrickByBrick theme.
 
 Only the visible frames are replaced; margins, shadows and everything else stay as Breeze has them.
 The colours are taken from the active colour scheme, so they follow the accent.
@@ -11,7 +11,7 @@ gi.require_version('Rsvg', '2.0')
 from gi.repository import Rsvg
 
 SRC = '/usr/share/plasma/desktoptheme/default/'
-OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser('~/.local/share/plasma/desktoptheme/OrangeBricks/')
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser('~/.local/share/plasma/desktoptheme/BrickByBrick/')
 SVG = 'http://www.w3.org/2000/svg'
 ET.register_namespace('', SVG)
 LINE = 1.65

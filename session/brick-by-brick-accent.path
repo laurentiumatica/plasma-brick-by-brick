@@ -1,5 +1,5 @@
 [Unit]
-Description=Watch KDE's accent colour for the Orange Bricks theme
+Description=Watch KDE's accent colour for the Brick by Brick theme
 
 [Path]
 PathChanged=%h/.config/kdeglobals

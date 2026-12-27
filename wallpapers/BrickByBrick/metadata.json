@@ -1,8 +1,8 @@
 {
     "KPlugin": {
         "Authors": [{ "Name": "laurentiumatica" }],
-        "Id": "OrangeBricks",
+        "Id": "BrickByBrick",
         "License": "CC-BY-SA-4.0",
-        "Name": "Orange Bricks"
+        "Name": "Brick by Brick"
     }
 }

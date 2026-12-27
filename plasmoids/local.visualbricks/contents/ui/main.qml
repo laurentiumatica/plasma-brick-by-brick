@@ -14,9 +14,9 @@ PlasmoidItem {
 
     DBus.SignalWatcher {
         busType: DBus.BusType.Session
-        service: "local.orangebricks.Visualiser"
+        service: "local.brickbybrick.Visualiser"
         path: "/Visualiser"
-        iface: "local.orangebricks.Visualiser"
+        iface: "local.brickbybrick.Visualiser"
         function dbusLevels(text) {
             const line = String(text), next = new Array(line.length);
             for (let i = 0; i < line.length; i++) next[i] = (line.charCodeAt(i) - 48) / 60;

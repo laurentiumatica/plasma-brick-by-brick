@@ -1,12 +1,14 @@
-# Orange Bricks
+# Brick by Brick
 
-![The Orange Bricks desktop: top panel, three tiled windows and dock, all with orange outlines](docs/screenshot.png)
+![The Brick by Brick desktop: top panel, three tiled windows and dock, all outlined in the accent colour](docs/screenshot.png)
 
-A KDE Plasma 6 setup where everything sits in orange-outlined "bricks" with `[ brackets ]`: the top panel, the dock, and every window. Inspired by PewDiePie's Linux theme.
+![The same desktop on a monitor and a laptop, with System Settings on the laptop](docs/two-displays.png)
+
+A KDE Plasma 6 setup where everything sits in outlined "bricks", in the accent colour you choose, with `[ brackets ]`: the top panel, the dock, and every window. Inspired by PewDiePie's Linux theme.
 
 - **Top panel:** clock, power button, network, Bluetooth, microphone, CPU, RAM, bars that move with the music, volume, brightness, battery, notifications, tray
 - **Dock:** virtual desktops, apps, music controls
-- **Windows:** orange borders, even gaps, transparency (85% active, 75% inactive) with blur, automatic tiling with a short glide
+- **Windows:** borders in the accent colour, even gaps, transparency (85% active, 75% inactive) with blur, automatic tiling with a soft fade
 - **Apps:** buttons, fields, sliders, menus and popups drawn as bricks, no separator lines, the same corners everywhere
 - **One colour:** everything follows the accent colour you pick in System Settings
 
@@ -49,15 +51,17 @@ Some parts need extra packages. Without them the rest still works:
 ./install.sh --pick     # only installs the parts, so you can choose them in System Settings
 ```
 
-The script first copies your current settings to `~/.config/orange-bricks-backup-<date>`. Anything missing from the list above is skipped with a warning. Log out and back in afterwards.
+The script first copies your current settings to `~/.config/brick-by-brick-backup-<date>`. Anything missing from the list above is skipped with a warning. Log out and back in afterwards.
 
 `--panels` adds new panels and leaves yours alone, so remove the old ones yourself. Running it twice adds them twice.
+
+If you installed this theme under its old name, Orange Bricks, run `./install.sh` again. It carries your settings over and moves the old files into the backup folder.
 
 ## Use it as a global theme
 
 After `./install.sh --pick`, log out and back in. Then in **System Settings > Colours & Themes**:
 
-- **Global Theme > Orange Bricks** applies everything at once. Tick the desktop layout option to get the panels too; this replaces your current panels.
+- **Global Theme > Brick by Brick** applies everything at once. Tick the desktop layout option to get the panels too; this replaces your current panels.
 - Or choose single parts on their own pages: **Colours**, **Application Style**, **Plasma Style**, **Icons** (YAMIS), **Splash Screen**. The wallpaper is on the **Wallpaper** page.
 
 The first install fetches Panel Colorizer and the YAMIS icons from the KDE Store. Window borders, blur, tiling and shortcuts can't be part of a KDE global theme, so those need `./install.sh`.
@@ -86,10 +90,12 @@ The full list is in `config/shortcuts.json`. Keys already used by something else
 
 ## Good to know
 
-- **Colour:** the theme is orange (`#ffaa00`) until you choose an accent colour. If you already have one, it uses that.
+- **Colour:** it uses your accent colour. If you have not chosen one, it starts in orange (`#ffaa00`).
+- **New panels:** with the Brick by Brick Plasma style active, right-click the desktop > **Add Panel > Default Panel** makes a brick dock, or a brick top panel if there is a dock already. **Brick by Brick Top Panel** and **Brick by Brick Dock** are in the same menu. With any other style, Default Panel is KDE's own.
+- **Tiling:** the installer makes small changes to your copy of Krohnkite: the binary tree splits the biggest tile, windows too big for a tile float, and the drag preview follows the accent colour. Updating Krohnkite removes them; `python3 tools/patch_krohnkite.py` puts them back and `--undo` takes them out.
 - **Terminals** can have their own transparency on top of the 85/75. In Konsole, set the colour scheme's transparency to 0% to match the other windows.
 - **Copying a panel** to another screen works: the copy fixes its own colours and sizes after a second or two.
-- **Music bars** move while a media player is playing. A small background service reads what your speakers play, not the microphone, and saves nothing. To turn it off: `systemctl --user disable --now orange-bricks-visualiser.service`.
+- **Music bars** move while a media player is playing. A small background service reads what your speakers play, not the microphone, and saves nothing. To turn it off: `systemctl --user disable --now brick-by-brick-visualiser.service`.
 - **After a big Qt update,** run `app-style/build.sh` again if apps go back to the normal Breeze look.
 - **The panel bricks need a system tray** on the same panel, because they open its popups.
 - **Claude's dock icon:** YAMIS has it as `claude.svg`, but the app asks for `claude-desktop`. In the icon folder's `apps/scalable`, run `ln -s claude.svg claude-desktop.svg`.
@@ -99,9 +105,11 @@ The full list is in `config/shortcuts.json`. Keys already used by something else
 | Folder | Contents |
 |---|---|
 | `plasmoids/` | panel bricks, clock, desktop buttons, music controls, music bars |
-| `kwin-scripts/evengaps/` | keeps a gap around maximized windows |
-| `kwin-effects/bricktiles/` | windows glide when the tiling changes |
-| `desktoptheme/OrangeBricks/` | Plasma style: dock bricks, popups, buttons, sliders |
+| `kwin-scripts/evengaps/` | keeps a gap around maximized windows, tiles them again when another window opens, and floats apps too big for their tile |
+| `tools/patch_krohnkite.py` | the changes to Krohnkite |
+| `tools/install_panel_templates.py` | the panels in the Add Panel menu |
+| `kwin-effects/bricktiles/` | windows fade in softly when the tiling changes |
+| `desktoptheme/BrickByBrick/` | Plasma style: dock bricks, popups, buttons, sliders |
 | `global-theme/`, `wallpapers/` | the global theme with its splash screen, and the wallpaper |
 | `color-schemes/` | dark colours without separator lines |
 | `app-style/` | the style for KDE apps such as Dolphin (C++) |
@@ -112,4 +120,4 @@ The full list is in `config/shortcuts.json`. Keys already used by something else
 
 ## Licence
 
-The widgets and scripts are GPL-3.0-or-later (see `COPYING`). `kwin-effects/bricktiles` is based on `kwin4_effect_geometry_change` by Peter Fajdiga (GPL-3.0). `desktoptheme/OrangeBricks` and the colour scheme are based on KDE's Breeze and are LGPL. The wallpaper is CC-BY-SA-4.0.
+The widgets and scripts are GPL-3.0-or-later (see `COPYING`). `kwin-effects/bricktiles` is based on `kwin4_effect_geometry_change` by Peter Fajdiga (GPL-3.0). `desktoptheme/BrickByBrick` and the colour scheme are based on KDE's Breeze and are LGPL. The wallpaper is CC-BY-SA-4.0.

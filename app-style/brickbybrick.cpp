@@ -13,11 +13,11 @@
 #include <QWidget>
 #include <cmath>
 
-class OrangeBricksStyle : public QProxyStyle
+class BrickByBrickStyle : public QProxyStyle
 {
     Q_OBJECT
 public:
-    OrangeBricksStyle() : QProxyStyle(QStringLiteral("breeze")) {}
+    BrickByBrickStyle() : QProxyStyle(QStringLiteral("breeze")) {}
 
     void drawPrimitive(PrimitiveElement element, const QStyleOption *option, QPainter *painter, const QWidget *widget) const override
     {
@@ -448,15 +448,15 @@ private:
     }
 };
 
-class OrangeBricksPlugin : public QStylePlugin
+class BrickByBrickPlugin : public QStylePlugin
 {
     Q_OBJECT
-    Q_PLUGIN_METADATA(IID QStyleFactoryInterface_iid FILE "orangebricks.json")
+    Q_PLUGIN_METADATA(IID QStyleFactoryInterface_iid FILE "brickbybrick.json")
 public:
     QStyle *create(const QString &key) override
     {
-        return key.compare(QLatin1String("OrangeBricks"), Qt::CaseInsensitive) == 0 ? new OrangeBricksStyle : nullptr;
+        return key.compare(QLatin1String("BrickByBrick"), Qt::CaseInsensitive) == 0 ? new BrickByBrickStyle : nullptr;
     }
 };
 
-#include "orangebricks.moc"
+#include "brickbybrick.moc"

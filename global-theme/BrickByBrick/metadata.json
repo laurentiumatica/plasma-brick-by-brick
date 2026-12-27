@@ -3,11 +3,11 @@
     "KPlugin": {
         "Authors": [{ "Name": "laurentiumatica" }],
         "Description": "Everything in outlined bricks with [ brackets ], in the accent colour you choose",
-        "Id": "OrangeBricks",
+        "Id": "BrickByBrick",
         "License": "GPL-3.0-or-later",
-        "Name": "Orange Bricks",
+        "Name": "Brick by Brick",
         "Version": "1.0",
-        "Website": "https://github.com/laurentiumatica/plasma-orange-bricks"
+        "Website": "https://github.com/laurentiumatica/plasma-brick-by-brick"
     },
     "X-KPackage-Dependencies": [
         "kns://plasmoids.knsrc/api.kde-look.org/2130967",

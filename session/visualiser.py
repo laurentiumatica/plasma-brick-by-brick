@@ -12,7 +12,7 @@ import gi
 gi.require_version('Gst', '1.0')
 from gi.repository import Gio, GLib, GLibUnix, Gst
 
-NAME, PATH = 'local.orangebricks.Visualiser', '/Visualiser'
+NAME, PATH = 'local.brickbybrick.Visualiser', '/Visualiser'
 PLAYER, PLAYER_PATH = 'org.mpris.MediaPlayer2', '/org/mpris/MediaPlayer2'
 BANDS, RATE, BINS, FLOOR = 64, 44100, 1024, -80
 LOW, HIGH = 45, 14000
@@ -68,12 +68,12 @@ class Visualiser:
     def start(self):
         target = os.environ.get('VISUALISER_TARGET')  # for tests: listen to this output only
         self.pipeline = Gst.parse_launch(
-            'pipewiresrc name=source client-name="Orange Bricks visualiser" ! audioconvert ! audioresample '
+            'pipewiresrc name=source client-name="Brick by Brick visualiser" ! audioconvert ! audioresample '
             f'! audio/x-raw,format=F32LE,channels=1,rate={RATE} ! queue leaky=downstream max-size-time=100000000 '
             f'! spectrum bands={BINS} threshold={FLOOR} interval=40000000 ! fakesink sync=false')
         source = self.pipeline.get_by_name('source')
         properties = Gst.Structure.new_empty('props')
-        for key, value in {'stream.capture.sink': 'true', 'node.passive': 'true', 'node.name': 'orange-bricks-visualiser',
+        for key, value in {'stream.capture.sink': 'true', 'node.passive': 'true', 'node.name': 'brick-by-brick-visualiser',
                            'media.name': 'Speaker levels'}.items():
             properties.set_value(key, value)
         source.set_property('stream-properties', properties)

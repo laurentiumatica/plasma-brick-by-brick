@@ -32,7 +32,7 @@ if not effect_installed("better_blur_dx"):
     plugins.pop("better_blur_dxEnabled")
     plugins.pop("blurEnabled")
 if not effect_installed("shapecorners"):
-    print("  ! KDE Rounded Corners not found, windows will have no orange border")
+    print("  ! KDE Rounded Corners not found, windows will have no coloured border")
     plugins.pop("kwin4_effect_shapecornersEnabled")
 krohnkite = (DATA / "kwin/scripts/krohnkite").is_dir() or Path("/usr/share/kwin/scripts/krohnkite").is_dir()
 if not krohnkite:

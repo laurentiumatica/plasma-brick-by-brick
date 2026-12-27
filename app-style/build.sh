@@ -10,9 +10,9 @@ out="${1:-$HOME/.local/lib/qt6/plugins/styles}"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 flags=(-I"$inc" -I"$inc/QtCore" -I"$inc/QtGui" -I"$inc/QtWidgets")
-"$libexec/moc" "${flags[@]}" orangebricks.cpp -o "$tmp/orangebricks.moc"
+"$libexec/moc" "${flags[@]}" brickbybrick.cpp -o "$tmp/brickbybrick.moc"
 mkdir -p "$out"
-g++ -std=c++20 -O2 -fPIC -shared -DQT_PLUGIN -DQT_NO_DEBUG -Wall -Wextra "${flags[@]}" -I"$tmp" orangebricks.cpp \
-    -l:libQt6Widgets.so.6 -l:libQt6Gui.so.6 -l:libQt6Core.so.6 -o "$tmp/orangebricks.so"
-mv "$tmp/orangebricks.so" "$out/orangebricks.so"
-echo "Built $out/orangebricks.so"
+g++ -std=c++20 -O2 -fPIC -shared -DQT_PLUGIN -DQT_NO_DEBUG -Wall -Wextra "${flags[@]}" -I"$tmp" brickbybrick.cpp \
+    -l:libQt6Widgets.so.6 -l:libQt6Gui.so.6 -l:libQt6Core.so.6 -o "$tmp/brickbybrick.so"
+mv "$tmp/brickbybrick.so" "$out/brickbybrick.so"
+echo "Built $out/brickbybrick.so"

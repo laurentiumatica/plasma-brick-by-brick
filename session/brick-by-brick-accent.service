@@ -1,0 +1,6 @@
+[Unit]
+Description=Match the Brick by Brick theme to KDE's accent colour
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/share/brick-by-brick/sync-accent.sh

@@ -1,8 +1,11 @@
 // Made by tools/build_layout.py
-// Adds one panel from panels/panels.json. Used by apply_panels.py and by the global theme's layout.
-function addPanel(spec, look) {
+// Adds one panel from panels/panels.json. Used by apply_panels.py, the global theme's layout and the panel templates.
+// choose(panel), if given, can return another [spec, look] once the new panel has a screen and an edge.
+function addPanel(spec, look, choose) {
     var panel = new Panel;
-    panel.screen = spec.screen;
+    var other = choose ? choose(panel) : null;
+    if (other) { spec = other[0]; look = other[1]; }
+    if (spec.screen !== undefined) panel.screen = spec.screen;
     panel.location = spec.location;
     panel.height = spec.height;
     panel.lengthMode = "fill";

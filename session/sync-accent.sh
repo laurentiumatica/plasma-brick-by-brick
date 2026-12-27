@@ -5,7 +5,7 @@ qdbus="$(command -v qdbus-qt6 || command -v qdbus6)"
 rgb="$(kreadconfig6 --file kdeglobals --group Colors:View --key DecorationFocus)"
 [[ "$rgb" =~ ^([0-9]{1,3}),([0-9]{1,3}),([0-9]{1,3})$ ]] || exit 0
 hex="$(printf '#%02x%02x%02x' "${BASH_REMATCH[@]:1}")"
-state="${XDG_STATE_HOME:-$HOME/.local/state}/orange-bricks-accent"
+state="${XDG_STATE_HOME:-$HOME/.local/state}/brick-by-brick-accent"
 [ "$(cat "$state" 2>/dev/null)" = "$hex" ] && exit 0
 for key in OutlineColor InactiveOutlineColor; do
     kwriteconfig6 --file kwinrc --group Round-Corners --key "$key" "$rgb"

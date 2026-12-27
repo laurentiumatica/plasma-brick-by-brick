@@ -1,6 +1,0 @@
-[Unit]
-Description=Match the Orange Bricks theme to KDE's accent colour
-
-[Service]
-Type=oneshot
-ExecStart=%h/.local/share/orange-bricks/sync-accent.sh

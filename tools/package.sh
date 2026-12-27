@@ -6,12 +6,12 @@ python3 tools/build_layout.py
 rm -rf dist
 mkdir -p dist
 pack() { tar --owner=0 --group=0 -czf "dist/$1.tar.gz" -C "$2" "$3"; }
-pack orange-bricks-global-theme global-theme OrangeBricks
-pack orange-bricks-plasma-style desktoptheme OrangeBricks
-pack orange-bricks-wallpaper wallpapers OrangeBricks
-pack orange-bricks-tiling-glide kwin-effects bricktiles
-pack orange-bricks-even-gaps kwin-scripts evengaps
-cp color-schemes/OrangeBricks.colors dist/
+pack brick-by-brick-global-theme global-theme BrickByBrick
+pack brick-by-brick-plasma-style desktoptheme BrickByBrick
+pack brick-by-brick-wallpaper wallpapers BrickByBrick
+pack brick-by-brick-tiling-fade kwin-effects bricktiles
+pack brick-by-brick-even-gaps kwin-scripts evengaps
+cp color-schemes/BrickByBrick.colors dist/
 for p in plasmoids/*; do
     (cd "$p" && python3 -m zipfile -c "$OLDPWD/dist/$(basename "$p").plasmoid" metadata.json contents)
 done

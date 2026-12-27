@@ -3,10 +3,10 @@
     "KPlugin": {
         "Id": "bricktiles",
         "Name": "Brick Tiles",
-        "Description": "Windows glide to their new place when the tiling changes",
+        "Description": "Windows fade in softly at their new place when the tiling changes",
         "Category": "Window Management",
         "License": "GPL-3.0-or-later",
-        "Version": "1.0",
+        "Version": "2.0",
         "EnabledByDefault": false
     },
     "X-KDE-Ordering": 60,

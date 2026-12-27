@@ -112,7 +112,7 @@ Item {
                 const data = JSON.parse(config[key]);
                 if (change(data)) config[key] = JSON.stringify(data);
             } catch (error) {
-                console.warn("Orange Bricks: cannot read the panel's " + key + ": " + error);
+                console.warn("Brick by Brick: cannot read the panel's " + key + ": " + error);
             }
         };
         update("globalSettings", data => {

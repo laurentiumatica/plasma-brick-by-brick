@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the Orange Bricks wallpaper: a dark wall with a few glowing outlines."""
+"""Draws the Brick by Brick wallpaper: a dark wall with a few glowing outlines."""
 import math
 import random
 import sys
@@ -7,7 +7,7 @@ from pathlib import Path
 
 import cairo
 
-OUT = Path(__file__).resolve().parent.parent / "wallpapers/OrangeBricks/contents"
+OUT = Path(__file__).resolve().parent.parent / "wallpapers/BrickByBrick/contents"
 ACCENT = (1, 170 / 255, 0)
 
 
