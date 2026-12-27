@@ -8,6 +8,7 @@ import org.kde.plasma.workspace.calendar as PlasmaCalendar
 
 PlasmoidItem {
     id: root
+    PanelCare {}
     readonly property string time: Qt.formatTime(clock.dateTime, Qt.locale().timeFormat(Locale.ShortFormat))
     preferredRepresentation: compactRepresentation
     toolTipMainText: time

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Installs the Orange Bricks setup for KDE Plasma 6.
-#   ./install.sh            widgets, style, window borders, blur, tiling, shortcuts
+#   ./install.sh            widgets, styles, colours, window borders, blur, tiling, shortcuts
 #   ./install.sh --panels   the same, plus four new panels (existing panels are kept)
 set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")"
@@ -23,8 +23,8 @@ for c in qdbus-qt6 qdbus6; do command -v "$c" >/dev/null && { qdbus=$c; break; }
 
 backup="$config/orange-bricks-backup-$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$backup"
-for f in kwinrc kwinrulesrc kglobalshortcutsrc plasma-org.kde.plasma.desktop-appletsrc plasmashellrc plasmarc kdeglobals breezerc; do
-    if [ -f "$config/$f" ]; then cp -p "$config/$f" "$backup/"; fi
+for f in kwinrc kwinrulesrc kglobalshortcutsrc plasma-org.kde.plasma.desktop-appletsrc plasmashellrc plasmarc kdeglobals breezerc dolphinrc gtk-3.0/gtk.css gtk-4.0/gtk.css; do
+    if [ -f "$config/$f" ]; then (cd "$config" && cp -p --parents "$f" "$backup/"); fi
 done
 echo "Backup of your current settings: $backup"
 
@@ -34,9 +34,38 @@ package() { # type, folder
 }
 for p in plasmoids/*; do package Plasma/Applet "$p"; done
 package KWin/Script kwin-scripts/evengaps
+package KWin/Effect kwin-effects/bricktiles
 mkdir -p "$data/plasma/desktoptheme"
 cp -r desktoptheme/OrangeBricks "$data/plasma/desktoptheme/"
 plasma-apply-desktoptheme OrangeBricks >/dev/null || warn "could not switch to the Orange Bricks style"
+
+echo "Installing colours and the style for KDE apps"
+mkdir -p "$data/color-schemes" "$data/orange-bricks" "$config/systemd/user" "$config/plasma-workspace/env"
+cp color-schemes/OrangeBricks.colors "$data/color-schemes/"
+plasma-apply-colorscheme OrangeBricks >/dev/null || warn "could not switch to the Orange Bricks colours"
+# Keep an accent colour that was already chosen
+if [ -z "$(kreadconfig6 --group General --key AccentColor)" ] && [ "$(kreadconfig6 --group General --key accentColorFromWallpaper)" != true ]; then
+    plasma-apply-colorscheme --accent-color '#ffaa00' >/dev/null || warn "could not set the orange accent colour"
+    kwriteconfig6 --group General --key AccentColor 255,170,0
+fi
+if app-style/build.sh "$HOME/.local/lib/qt6/plugins/styles" >"$backup/app-style.log" 2>&1; then
+    cp session/orangebricks.sh "$config/plasma-workspace/env/"
+    kwriteconfig6 --group KDE --key widgetStyle OrangeBricks
+    kwriteconfig6 --group KDE --key frameContrast 0
+    # Dolphin can keep its own choice of style, which would win
+    if [ -n "$(kreadconfig6 --file dolphinrc --group KDE --key widgetStyle)" ]; then
+        kwriteconfig6 --file dolphinrc --group KDE --key widgetStyle OrangeBricks
+    fi
+else
+    warn "could not build the style for KDE apps (needs g++ and the Qt 6 headers); see $backup/app-style.log"
+fi
+for f in gtk-3.0/gtk.css gtk-4.0/gtk.css; do
+    if [ -L "$config/$f" ]; then warn "$f is a link, left as it is"; continue; fi
+    if ! grep -qs "Orange Bricks" "$config/$f"; then
+        mkdir -p "$(dirname "$config/$f")"
+        { [ ! -s "$config/$f" ] || echo; cat config/gtk.css; } >>"$config/$f"
+    fi
+done
 
 echo "Applying settings"
 [ -f "$config/breezerc" ] || cp config/breezerc "$config/breezerc"
@@ -56,5 +85,20 @@ fi
 if [ "$panels" = yes ]; then
     echo "Adding panels"
     python3 tools/apply_panels.py "$qdbus"
+fi
+echo "Starting the accent colour and music helpers"
+cp session/sync-accent.sh session/visualiser.py "$data/orange-bricks/"
+cp session/orange-bricks-* "$config/systemd/user/"
+rm -f "${XDG_STATE_HOME:-$HOME/.local/state}/orange-bricks-accent" # so the colour is copied again
+"$data/orange-bricks/sync-accent.sh" >/dev/null || warn "the accent colour was not copied everywhere; log out and back in"
+if ! gst-inspect-1.0 spectrum >/dev/null 2>&1 || ! gst-inspect-1.0 pipewiresrc >/dev/null 2>&1 || ! python3 -c 'import gi; gi.require_version("Gst", "1.0")' 2>/dev/null; then
+    warn "GStreamer parts are missing, so the music bars will not move; see README"
+fi
+if systemctl --user daemon-reload; then
+    systemctl --user enable --now orange-bricks-accent.path 2>/dev/null || warn "could not start the accent colour helper"
+    systemctl --user enable orange-bricks-visualiser.service 2>/dev/null || true
+    systemctl --user restart orange-bricks-visualiser.service || warn "could not start the music helper"
+else
+    warn "systemd is not available: the accent colour and music helpers will not run"
 fi
 echo "Done. Log out and back in to finish."

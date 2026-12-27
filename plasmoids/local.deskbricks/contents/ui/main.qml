@@ -8,6 +8,7 @@ import org.kde.taskmanager as TaskManager
 
 PlasmoidItem {
     id: root
+    PanelCare {}
     preferredRepresentation: fullRepresentation
     TaskManager.VirtualDesktopInfo { id: info }
     function go(number) {

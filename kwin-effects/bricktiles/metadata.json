@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Id": "bricktiles",
+        "Name": "Brick Tiles",
+        "Description": "Windows glide to their new place when the tiling changes",
+        "Category": "Window Management",
+        "License": "GPL-3.0-or-later",
+        "Version": "1.0",
+        "EnabledByDefault": false
+    },
+    "X-KDE-Ordering": 60,
+    "X-Plasma-API": "javascript"
+}

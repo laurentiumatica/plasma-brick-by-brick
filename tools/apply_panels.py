@@ -30,8 +30,8 @@ if (spec.screen >= screenCount) {
     });
     // Panel Colorizer refers to widgets by ID, and IDs are new on every panel
     var links = look.configurationOverrides;
-    links.associations = links.associations.filter(function (a) { return a.name in ids; });
-    links.associations.forEach(function (a) { a.id = ids[a.name]; });
+    links.associations = links.associations.filter(function (a) { return a.id === -1 || a.name in ids; });
+    links.associations.forEach(function (a) { if (a.id !== -1) a.id = ids[a.name]; }); // -1 is the tray's arrow
     var colorizer = panel.addWidget("luisbocanegra.panel.colorizer");
     if (!colorizer) {
         print("  ! Panel Colorizer is not installed, so " + spec.name + " has no colours or borders");
@@ -41,8 +41,7 @@ if (spec.screen >= screenCount) {
         colorizer.writeConfig("globalSettings", JSON.stringify(look));
         if (separator in ids) {
             colorizer.writeConfig("blacklistedWidgets", JSON.stringify({widgets: [{id: ids[separator], name: separator, blacklisted: true}]}));
-            if (spec.location === "bottom")
-                colorizer.writeConfig("hiddenWidgets", JSON.stringify({widgets: [{id: ids[separator], name: separator, hide: true}]}));
+            colorizer.writeConfig("hiddenWidgets", JSON.stringify({widgets: [{id: ids[separator], name: separator, hide: true}]}));
         }
         colorizer.writeConfig("enableDBusService", false);
         colorizer.writeConfig("hideWidget", true);

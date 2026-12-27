@@ -1,0 +1,134 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:ns1="http://www.inkscape.org/namespaces/inkscape" xmlns:ns2="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:ns4="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" width="173" height="56.000004" viewBox="0 0 173 56.000004" id="svg2" version="1.1" ns1:version="1.4.2 (ebf0e940d0, 2025-05-08)" ns2:docname="tooltip.svg">
+  <defs id="defs4">
+    <style type="text/css" id="current-color-scheme">
+      .ColorScheme-Text {
+        color:#31363b;
+        stop-color:#31363b;
+      }
+      .ColorScheme-Background {
+        color:#eff0f1;
+        stop-color:#eff0f1;
+      }
+      .ColorScheme-Highlight {
+        color:#3daee9;
+        stop-color:#3daee9;
+      }
+      .ColorScheme-ViewText {
+        color:#31363b;
+        stop-color:#31363b;
+      }
+      .ColorScheme-ViewBackground {
+        color:#fcfcfc;
+        stop-color:#fcfcfc;
+      }
+      .ColorScheme-ViewHover {
+        color:#93cee9;
+        stop-color:#93cee9;
+      }
+      .ColorScheme-ViewFocus{
+        color:#3daee9;
+        stop-color:#3daee9;
+      }
+      .ColorScheme-ButtonText {
+        color:#31363b;
+        stop-color:#31363b;
+      }
+      .ColorScheme-ButtonBackground {
+        color:#eff0f1;
+        stop-color:#eff0f1;
+      }
+      .ColorScheme-ButtonHover {
+        color:#93cee9;
+        stop-color:#93cee9;
+      }
+      .ColorScheme-ButtonFocus{
+        color:#3daee9;
+        stop-color:#3daee9;
+      }
+      </style>
+  </defs>
+  <ns2:namedview id="base" pagecolor="#b0dba0" bordercolor="#cc0000" borderopacity="1" ns1:pageopacity="0" ns1:pageshadow="2" ns1:zoom="16.545481" ns1:cx="55.302109" ns1:cy="26.865341" ns1:document-units="px" ns1:current-layer="layer1" showgrid="true" ns1:showpageshadow="false" borderlayer="true" units="px" ns1:window-width="3440" ns1:window-height="1373" ns1:window-x="0" ns1:window-y="0" ns1:window-maximized="1" showguides="true" fit-margin-top="0" fit-margin-left="0" fit-margin-right="0" fit-margin-bottom="0" ns1:pagecheckerboard="1" ns1:blackoutopacity="0.0" ns1:deskcolor="#d1d1d1">
+    <ns1:grid type="xygrid" id="grid3336" empspacing="2" originx="0" originy="-91.999976" spacingy="1" spacingx="1" units="px" />
+  </ns2:namedview>
+  <metadata id="metadata7">
+    <rdf:RDF>
+      <ns4:Work rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title />
+      </ns4:Work>
+    </rdf:RDF>
+  </metadata>
+  <g ns1:label="Layer 1" ns1:groupmode="layer" id="layer1" transform="translate(0,-904.36218)">
+    <rect style="opacity:1;fill:#ff6600;fill-opacity:1;stroke:none" id="hint-tile-center" width="5" height="5" x="0" y="904.36218" />
+    <g id="breeze-center">
+      <rect y="916.36218" x="19.000004" height="32" width="32" id="rect4401" style="opacity:1;fill:none;fill-opacity:1;stroke:none" />
+      <rect style="opacity:1;fill:currentColor;fill-opacity:1;stroke:none" id="rect4138" width="32" height="32" x="19.000004" y="916.36218" class="ColorScheme-Background" />
+    </g>
+    <rect style="fill:#ff00ff;fill-opacity:1;stroke:none" id="hint-top-margin" width="4" height="6.0000248" x="33" y="916.36218" />
+    <rect y="942.36218" x="33" height="5.9999752" width="4" id="hint-bottom-margin" style="fill:#ff00ff;fill-opacity:1;stroke:none" />
+    <rect y="-51" x="930.36218" height="6.0000153" width="4" id="hint-right-margin" style="fill:#ff00ff;fill-opacity:1;stroke:none" transform="matrix(0,1,-1,0,0,0)" />
+    <rect style="fill:#ff00ff;fill-opacity:1;stroke:none" id="hint-left-margin" width="4" height="6.0000038" x="930.36218" y="-25.000004" transform="matrix(0,1,-1,0,0,0)" />
+    <g id="breeze-topright">
+      <path style="fill:currentColor;fill-opacity:1" d="m 51,910.36218 0,1 0,4 0,1 1,0 1,0 3,0 1,0 0,-1 0,-4 -1,-2e-5 0,-0.99998 -3,0 -1,0 z" id="rect4177" ns1:connector-curvature="0" class="ColorScheme-Background" ns2:nodetypes="ccccccccccccccc" />
+      <path ns2:nodetypes="ccccccccccccccccc" ns1:connector-curvature="0" id="path4842" d="m 51,910.36216 0,1 3,0 1,0 1,0 0,1 0,1 0,3 1,0 0,-3 0,-1 0,-1 -1,0 0,-1 -1,0 -1,0 z" style="fill:currentColor;fill-rule:evenodd;stroke:none" class="ColorScheme-Frame" />
+    </g>
+    <g id="breeze-mask-top" transform="translate(116,0)">
+      <rect transform="matrix(0,-1,-1,0,0,0)" style="opacity:0.97;fill:#000000;fill-opacity:1;stroke:none" id="rect4265" width="6" height="32.0000152588" x="-916.362182617" y="-51" />
+    </g>
+    <g id="breeze-mask-topleft" transform="translate(116,0)">
+      <path style="opacity:0.97;fill:#000000;fill-opacity:1" d="M 130,6 V 6.9999798 L 129,7 v 5 h 6 V 6 Z" transform="translate(-116,904.36218)" id="path4277" ns1:connector-curvature="0" ns2:nodetypes="ccccccc" />
+    </g>
+    <g id="breeze-mask-topright" transform="translate(116,0)">
+      <path style="opacity:0.97;fill:#000000;fill-opacity:1" d="m 167,6 v 6 h 6 V 7 l -1,-2.02e-5 V 6 Z" transform="translate(-116,904.36218)" id="path4287" ns1:connector-curvature="0" ns2:nodetypes="ccccccc" />
+    </g>
+    <g id="breeze-mask-bottom" transform="translate(116,0)">
+      <rect y="-51" x="948.362182617" height="32.0000152588" width="5.99997854233" id="rect4291" style="opacity:0.97;fill:#000000;fill-opacity:1;stroke:none" transform="rotate(90)" />
+    </g>
+    <g id="breeze-mask-bottomleft" transform="translate(116,0)">
+      <path style="opacity:0.97;fill:#000000;fill-opacity:1" d="m 129,44 v 5 l 1,-2e-5 V 50 h 5 v -6 z" transform="translate(-116,904.36218)" id="path4303" ns1:connector-curvature="0" ns2:nodetypes="ccccccc" />
+    </g>
+    <g id="breeze-mask-bottomright" transform="translate(116,0)">
+      <path style="opacity:0.97;fill:#000000;fill-opacity:1" d="m 167,44 v 6 h 5 v -1.00002 l 1,2e-5 v -5 z" transform="translate(-116,904.36218)" id="path4313" ns1:connector-curvature="0" ns2:nodetypes="ccccccc" />
+    </g>
+    <g id="breeze-mask-left" transform="translate(116,0)">
+      <rect y="916.362182617" x="-18.9999847412" height="32" width="5.99997806549" id="rect4317" style="opacity:0.97;fill:#000000;fill-opacity:1;stroke:none" transform="scale(-1,1)" />
+    </g>
+    <g id="breeze-mask-right" transform="translate(116,0)">
+      <rect style="opacity:0.97;fill:#000000;fill-opacity:1;stroke:none" id="rect4323" width="5.99998092651" height="32" x="51.0000038147" y="916.362182617" />
+    </g>
+    <g id="breeze-mask-center" transform="translate(116,0)">
+      <rect style="opacity:1;fill:none;fill-opacity:1;stroke:none" id="rect4329" width="32" height="32" x="19.000004" y="916.36218" />
+      <rect y="916.36218" x="19.000004" height="32" width="32" id="rect4331" style="opacity:0.97000002;fill:#000000;fill-opacity:1;stroke:none" />
+    </g>
+    <g id="breeze-right">
+      <rect y="916.36218" x="50.999985" height="32" width="5.9999995" id="rect4140" style="fill:currentColor;fill-opacity:1;stroke:none" class="ColorScheme-Background" />
+      <rect y="916.36218" x="56" height="32" width="1.0000153" id="rect4902-0" style="fill:currentColor;stroke:none" class="ColorScheme-Frame" />
+    </g>
+    <g id="breeze-top" transform="matrix(0,-1,1,0,-897.36218,967.36214)">
+      <rect class="ColorScheme-Background" style="fill:currentColor;fill-opacity:1;stroke:none" id="rect3146" width="5.9999995" height="32" x="50.999985" y="916.36218" />
+      <rect style="fill:currentColor;stroke:none" id="rect3148" width="1.0000153" height="32" x="56" y="916.36218" class="ColorScheme-Frame" />
+    </g>
+    <g id="breeze-bottom" transform="matrix(0,1,-1,0,967.36218,897.36216)">
+      <rect class="ColorScheme-Background" style="fill:currentColor;fill-opacity:1;stroke:none" id="rect3152" width="5.9999995" height="32" x="50.999985" y="916.36218" />
+      <rect style="fill:currentColor;stroke:none" id="rect3154" width="1.0000153" height="32" x="56" y="916.36218" class="ColorScheme-Frame" />
+    </g>
+    <g transform="matrix(-1,0,0,-1,69.999985,1864.7243)" id="breeze-left">
+      <rect y="916.36218" x="50.999985" height="32" width="5.9999995" id="rect3164" style="fill:currentColor;fill-opacity:1;stroke:none" class="ColorScheme-Background" />
+      <rect y="916.36218" x="56" height="32" width="1.0000153" id="rect3166" style="fill:currentColor;stroke:none" class="ColorScheme-Frame" />
+    </g>
+    <g id="breeze-bottomright" transform="matrix(0,1,-1,0,967.36216,897.36216)">
+      <path ns2:nodetypes="ccccccccccccccc" class="ColorScheme-Background" ns1:connector-curvature="0" id="path3176" d="m 51,910.36218 0,1 0,4 0,1 1,0 1,0 3,0 1,0 0,-1 0,-4 -1,-2e-5 0,-0.99998 -3,0 -1,0 z" style="fill:currentColor;fill-opacity:1" />
+      <path style="fill:currentColor;fill-rule:evenodd;stroke:none" d="m 51,910.36216 0,1 3,0 1,0 1,0 0,1 0,1 0,3 1,0 0,-3 0,-1 0,-1 -1,0 0,-1 -1,0 -1,0 z" id="path3178" ns1:connector-curvature="0" ns2:nodetypes="ccccccccccccccccc" class="ColorScheme-Frame" />
+    </g>
+    <g transform="matrix(-1,0,0,-1,70,1864.7243)" id="breeze-bottomleft">
+      <path style="fill:currentColor;fill-opacity:1" d="m 51,910.36218 0,1 0,4 0,1 1,0 1,0 3,0 1,0 0,-1 0,-4 -1,-2e-5 0,-0.99998 -3,0 -1,0 z" id="path3182" ns1:connector-curvature="0" class="ColorScheme-Background" ns2:nodetypes="ccccccccccccccc" />
+      <path ns2:nodetypes="ccccccccccccccccc" ns1:connector-curvature="0" id="path3184" d="m 51,910.36216 0,1 3,0 1,0 1,0 0,1 0,1 0,3 1,0 0,-3 0,-1 0,-1 -1,0 0,-1 -1,0 -1,0 z" style="fill:currentColor;fill-rule:evenodd;stroke:none" class="ColorScheme-Frame" />
+    </g>
+    <g id="breeze-topleft" transform="matrix(0,-1,1,0,-897.36216,967.36216)">
+      <path ns2:nodetypes="ccccccccccccccc" class="ColorScheme-Background" ns1:connector-curvature="0" id="path3188" d="m 51,910.36218 0,1 0,4 0,1 1,0 1,0 3,0 1,0 0,-1 0,-4 -1,-2e-5 0,-0.99998 -3,0 -1,0 z" style="fill:currentColor;fill-opacity:1" />
+      <path style="fill:currentColor;fill-rule:evenodd;stroke:none" d="m 51,910.36216 0,1 3,0 1,0 1,0 0,1 0,1 0,3 1,0 0,-3 0,-1 0,-1 -1,0 0,-1 -1,0 -1,0 z" id="path3190" ns1:connector-curvature="0" ns2:nodetypes="ccccccccccccccccc" class="ColorScheme-Frame" />
+    </g>
+  </g>
+<g id="topleft"><g transform="translate(2100 2000)"><path class="ColorScheme-Background" fill="currentColor" fill-opacity="0" d="M0,0H6V6H0Z" /><path class="ColorScheme-Background" fill="currentColor" fill-opacity="1" d="M0,6V4A4,4 0 0 1 4,0H6V6Z" /><path class="ColorScheme-ButtonFocus" fill="currentColor" fill-opacity="1" d="M0,6V4A4,4 0 0 1 4,0H6V1.65H4A2.35,2.35 0 0 0 1.65,4V6Z" /></g></g><g id="top"><g transform="translate(2200 2000)"><path class="ColorScheme-Background" fill="currentColor" fill-opacity="0" d="M0,0H32V6H0Z" /><path class="ColorScheme-Background" fill="currentColor" fill-opacity="1" d="M0,0H32V6H0Z" /><path class="ColorScheme-ButtonFocus" fill="currentColor" fill-opacity="1" d="M0,0H32V1.65H0Z" /></g></g><g id="topright"><g transform="translate(2300 2000)"><path class="ColorScheme-Background" fill="currentColor" fill-opacity="0" d="M0,0H6V6H0Z" /><path class="ColorScheme-Background" fill="currentColor" fill-opacity="1" d="M6,6V4A4,4 0 0 0 2,0H0V6Z" /><path class="ColorScheme-ButtonFocus" fill="currentColor" fill-opacity="1" d="M6,6V4A4,4 0 0 0 2,0H0V1.65H2A2.35,2.35 0 0 1 4.35,4V6Z" /></g></g><g id="left"><g transform="translate(2400 2000)"><path class="ColorScheme-Background" fill="currentColor" fill-opacity="0" d="M0,0H6V32H0Z" /><path class="ColorScheme-Background" fill="currentColor" fill-opacity="1" d="M0,0H6V32H0Z" /><path class="ColorScheme-ButtonFocus" fill="currentColor" fill-opacity="1" d="M0,0H1.65V32H0Z" /></g></g><g id="center"><g transform="translate(2500 2000)"><path class="ColorScheme-Background" fill="currentColor" fill-opacity="0" d="M0,0H32V32H0Z" /><path class="ColorScheme-Background" fill="currentColor" fill-opacity="1" d="M0,0H32V32H0Z" /></g></g><g id="right"><g transform="translate(2600 2000)"><path class="ColorScheme-Background" fill="currentColor" fill-opacity="0" d="M0,0H6V32H0Z" /><path class="ColorScheme-Background" fill="currentColor" fill-opacity="1" d="M0,0H6V32H0Z" /><path class="ColorScheme-ButtonFocus" fill="currentColor" fill-opacity="1" d="M4.35,0H6V32H4.35Z" /></g></g><g id="bottomleft"><g transform="translate(2700 2000)"><path class="ColorScheme-Background" fill="currentColor" fill-opacity="0" d="M0,0H6V6H0Z" /><path class="ColorScheme-Background" fill="currentColor" fill-opacity="1" d="M0,0V2A4,4 0 0 0 4,6H6V0Z" /><path class="ColorScheme-ButtonFocus" fill="currentColor" fill-opacity="1" d="M0,0V2A4,4 0 0 0 4,6H6V4.35H4A2.35,2.35 0 0 1 1.65,2V0Z" /></g></g><g id="bottom"><g transform="translate(2800 2000)"><path class="ColorScheme-Background" fill="currentColor" fill-opacity="0" d="M0,0H32V6H0Z" /><path class="ColorScheme-Background" fill="currentColor" fill-opacity="1" d="M0,0H32V6H0Z" /><path class="ColorScheme-ButtonFocus" fill="currentColor" fill-opacity="1" d="M0,4.35H32V6H0Z" /></g></g><g id="bottomright"><g transform="translate(2900 2000)"><path class="ColorScheme-Background" fill="currentColor" fill-opacity="0" d="M0,0H6V6H0Z" /><path class="ColorScheme-Background" fill="currentColor" fill-opacity="1" d="M6,0V2A4,4 0 0 1 2,6H0V0Z" /><path class="ColorScheme-ButtonFocus" fill="currentColor" fill-opacity="1" d="M6,0V2A4,4 0 0 1 2,6H0V4.35H2A2.35,2.35 0 0 0 4.35,2V0Z" /></g></g><g id="mask-topleft"><g transform="translate(3000 2000)"><path class="ColorScheme-Background" fill="currentColor" fill-opacity="0" d="M0,0H6V6H0Z" /><path class="ColorScheme-Text" fill="currentColor" fill-opacity="1" d="M0,6V4A4,4 0 0 1 4,0H6V6Z" /></g></g><g id="mask-top"><g transform="translate(3100 2000)"><path class="ColorScheme-Background" fill="currentColor" fill-opacity="0" d="M0,0H32V6H0Z" /><path class="ColorScheme-Text" fill="currentColor" fill-opacity="1" d="M0,0H32V6H0Z" /></g></g><g id="mask-topright"><g transform="translate(3200 2000)"><path class="ColorScheme-Background" fill="currentColor" fill-opacity="0" d="M0,0H6V6H0Z" /><path class="ColorScheme-Text" fill="currentColor" fill-opacity="1" d="M6,6V4A4,4 0 0 0 2,0H0V6Z" /></g></g><g id="mask-left"><g transform="translate(3300 2000)"><path class="ColorScheme-Background" fill="currentColor" fill-opacity="0" d="M0,0H6V32H0Z" /><path class="ColorScheme-Text" fill="currentColor" fill-opacity="1" d="M0,0H6V32H0Z" /></g></g><g id="mask-center"><g transform="translate(3400 2000)"><path class="ColorScheme-Background" fill="currentColor" fill-opacity="0" d="M0,0H32V32H0Z" /><path class="ColorScheme-Text" fill="currentColor" fill-opacity="1" d="M0,0H32V32H0Z" /></g></g><g id="mask-right"><g transform="translate(3500 2000)"><path class="ColorScheme-Background" fill="currentColor" fill-opacity="0" d="M0,0H6V32H0Z" /><path class="ColorScheme-Text" fill="currentColor" fill-opacity="1" d="M0,0H6V32H0Z" /></g></g><g id="mask-bottomleft"><g transform="translate(3600 2000)"><path class="ColorScheme-Background" fill="currentColor" fill-opacity="0" d="M0,0H6V6H0Z" /><path class="ColorScheme-Text" fill="currentColor" fill-opacity="1" d="M0,0V2A4,4 0 0 0 4,6H6V0Z" /></g></g><g id="mask-bottom"><g transform="translate(3700 2000)"><path class="ColorScheme-Background" fill="currentColor" fill-opacity="0" d="M0,0H32V6H0Z" /><path class="ColorScheme-Text" fill="currentColor" fill-opacity="1" d="M0,0H32V6H0Z" /></g></g><g id="mask-bottomright"><g transform="translate(3800 2000)"><path class="ColorScheme-Background" fill="currentColor" fill-opacity="0" d="M0,0H6V6H0Z" /><path class="ColorScheme-Text" fill="currentColor" fill-opacity="1" d="M6,0V2A4,4 0 0 1 2,6H0V0Z" /></g></g></svg>

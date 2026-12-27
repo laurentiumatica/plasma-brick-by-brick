@@ -1,0 +1,8 @@
+[Unit]
+Description=Watch KDE's accent colour for the Orange Bricks theme
+
+[Path]
+PathChanged=%h/.config/kdeglobals
+
+[Install]
+WantedBy=default.target

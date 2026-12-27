@@ -54,11 +54,7 @@
         "config": {}
       },
       {
-        "type": "org.kde.plasma.panelspacer",
-        "config": {}
-      },
-      {
-        "type": "org.kde.plasma.panelspacer",
+        "type": "local.visualbricks",
         "config": {}
       },
       {
@@ -141,7 +137,7 @@
       {
         "type": "local.brickclock",
         "config": {
-          "fontSize": "10"
+          "fontSize": "12"
         }
       },
       {
@@ -186,11 +182,7 @@
         "config": {}
       },
       {
-        "type": "org.kde.plasma.panelspacer",
-        "config": {}
-      },
-      {
-        "type": "org.kde.plasma.panelspacer",
+        "type": "local.visualbricks",
         "config": {}
       },
       {
