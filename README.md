@@ -8,7 +8,7 @@ A KDE Plasma 6 setup where everything sits in outlined "bricks", in the accent c
 
 - **Top panel:** clock, power button, network, Bluetooth, microphone, CPU, RAM, bars that move with the music, volume, brightness, battery, notifications, tray
 - **Dock:** virtual desktops, apps, music controls
-- **Windows:** borders in the accent colour, even gaps, transparency (85% active, 75% inactive) with blur, automatic tiling with a soft fade
+- **Windows:** borders in the accent colour, transparency (85% active, 75% inactive) with blur, and automatic tiling if you want it
 - **Apps:** buttons, fields, sliders, menus and popups drawn as bricks, no separator lines, the same corners everywhere
 - **One colour:** everything follows the accent colour you pick in System Settings
 
@@ -23,7 +23,7 @@ They are other people's projects, so they are not included here. The versions ar
 | [Panel Colorizer](https://github.com/luisbocanegra/plasma-panel-colorizer) | 8.3.0 | panel colours and borders |
 | [KDE Rounded Corners](https://github.com/matinlotfali/KDE-Rounded-Corners) | 0.11.0 | window borders |
 | Better Blur DX | 2.6.0 | blur |
-| [Krohnkite](https://codeberg.org/anametologin/Krohnkite) | 0.9.11.1 | automatic tiling |
+| [Krohnkite](https://codeberg.org/anametologin/Krohnkite) | 0.9.11.1 | automatic tiling, optional |
 | YAMIS icons by dirn | | monochrome icons |
 | [JetBrainsMonoNL Nerd Font](https://www.nerdfonts.com) | | clock text and symbol |
 
@@ -39,17 +39,20 @@ Some parts need extra packages. Without them the rest still works:
 
 | Fedora packages | Used for |
 |---|---|
-| `python3-dbus` | shortcuts |
+| `python3-dbus` | automatic tiling |
 | `gcc-c++ qt6-qtbase-devel` | building the style for KDE apps |
 | `python3-gobject gstreamer1-plugins-good pipewire-gstreamer` | music bars |
 
 ## Install
 
 ```sh
-./install.sh            # everything except the panels
+./install.sh            # everything except the panels and the tiling
 ./install.sh --panels   # also adds the four panels
+./install.sh --tiling   # also switches on automatic tiling
 ./install.sh --pick     # only installs the parts, so you can choose them in System Settings
 ```
+
+`--panels` and `--tiling` can be used together.
 
 The script first copies your current settings to `~/.config/brick-by-brick-backup-<date>`. Anything missing from the list above is skipped with a warning. Log out and back in afterwards.
 
@@ -64,7 +67,7 @@ After `./install.sh --pick`, log out and back in. Then in **System Settings > Co
 - **Global Theme > Brick by Brick** applies everything at once. Tick the desktop layout option to get the panels too; this replaces your current panels.
 - Or choose single parts on their own pages: **Colours**, **Application Style**, **Plasma Style**, **Icons** (YAMIS), **Splash Screen**. The wallpaper is on the **Wallpaper** page.
 
-The first install fetches Panel Colorizer and the YAMIS icons from the KDE Store. Window borders, blur, tiling and shortcuts can't be part of a KDE global theme, so those need `./install.sh`.
+The first install fetches Panel Colorizer and the YAMIS icons from the KDE Store. Window borders, blur and tiling can't be part of a KDE global theme, so those need `./install.sh`.
 
 `tools/package.sh` packs each part into `dist/`, for the KDE Store or for "Install from File". The application style is compiled, so it always needs the installer.
 
@@ -74,12 +77,23 @@ The panels are made for a 2560x1440 monitor at 125% (screen 0) and a 2880x1800 l
 
 - **Screens:** `screen` in `panels/panels.json`. Panels for a screen that isn't connected are skipped.
 - **Border width and symbol size:** the panels adjust these to each screen's scaling by themselves. Window borders use 1.65 everywhere (`OutlineThickness` in `config/kwin.json`), which suits 125% and 175%.
-- **Gaps:** 4px, and panels are 44px high, because multiples of 4 are whole pixels at both 125% and 175%.
+- **Gaps:** 4px between tiles, and panels are 44px high, because multiples of 4 are whole pixels at both 125% and 175%.
 - **Dock apps:** `launchers` in `panels/panels.json`.
 
-## Shortcuts
+## Automatic tiling
 
-| Keys | Action |
+Off by default: KDE manages the windows as usual, and you can drag one to a screen edge or press Meta+arrows to snap it. With tiling on, [Krohnkite](https://codeberg.org/anametologin/Krohnkite) arranges the windows for you, with even gaps and a soft fade. It has to guess which windows are popups, and in some apps it guesses wrong.
+
+Install Krohnkite first, then switch at any time, without logging out:
+
+```sh
+python3 tools/tiling.py on
+python3 tools/tiling.py off
+```
+
+Installing again keeps your choice. Earlier versions of this theme always switched tiling on, so use `off` if you don't want it.
+
+| Keys | With tiling on |
 |---|---|
 | Meta+arrows | move the window between tiles |
 | Meta+Alt+arrows | focus the window in that direction (KDE default) |
@@ -92,7 +106,7 @@ The full list is in `config/shortcuts.json`. Keys already used by something else
 
 - **Colour:** it uses your accent colour. If you have not chosen one, it starts in orange (`#ffaa00`).
 - **New panels:** with the Brick by Brick Plasma style active, right-click the desktop > **Add Panel > Default Panel** makes a brick dock, or a brick top panel if there is a dock already. **Brick by Brick Top Panel** and **Brick by Brick Dock** are in the same menu. With any other style, Default Panel is KDE's own.
-- **Tiling:** the installer makes small changes to your copy of Krohnkite: the binary tree splits the biggest tile, windows too big for a tile float, and the drag preview follows the accent colour. Updating Krohnkite removes them; `python3 tools/patch_krohnkite.py` puts them back and `--undo` takes them out.
+- **Krohnkite:** switching the tiling on makes small changes to your copy of Krohnkite: the binary tree splits the biggest tile, windows too big for a tile float, and the drag preview follows the accent colour. Updating Krohnkite removes them; `python3 tools/patch_krohnkite.py` puts them back and `--undo` takes them out.
 - **Terminals** can have their own transparency on top of the 85/75. In Konsole, set the colour scheme's transparency to 0% to match the other windows.
 - **Copying a panel** to another screen works: the copy fixes its own colours and sizes after a second or two.
 - **Music bars** move while a media player is playing. A small background service reads what your speakers play, not the microphone, and saves nothing. To turn it off: `systemctl --user disable --now brick-by-brick-visualiser.service`.
@@ -105,10 +119,11 @@ The full list is in `config/shortcuts.json`. Keys already used by something else
 | Folder | Contents |
 |---|---|
 | `plasmoids/` | panel bricks, clock, desktop buttons, music controls, music bars |
-| `kwin-scripts/evengaps/` | keeps a gap around maximized windows, tiles them again when another window opens, and floats apps too big for their tile |
+| `kwin-scripts/evengaps/` | for tiling: keeps a gap around maximized windows, tiles them again when another window opens, and floats apps too big for their tile |
 | `tools/patch_krohnkite.py` | the changes to Krohnkite |
+| `tools/tiling.py` | switches automatic tiling on or off |
 | `tools/install_panel_templates.py` | the panels in the Add Panel menu |
-| `kwin-effects/bricktiles/` | windows fade in softly when the tiling changes |
+| `kwin-effects/bricktiles/` | for tiling: windows fade in softly when it changes |
 | `desktoptheme/BrickByBrick/` | Plasma style: dock bricks, popups, buttons, sliders |
 | `global-theme/`, `wallpapers/` | the global theme with its splash screen, and the wallpaper |
 | `color-schemes/` | dark colours without separator lines |

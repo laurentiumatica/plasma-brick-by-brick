@@ -7,7 +7,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
-DATA = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share")
 
 
 def write(file, group, key, value):
@@ -34,18 +33,12 @@ if not effect_installed("better_blur_dx"):
 if not effect_installed("shapecorners"):
     print("  ! KDE Rounded Corners not found, windows will have no coloured border")
     plugins.pop("kwin4_effect_shapecornersEnabled")
-krohnkite = (DATA / "kwin/scripts/krohnkite").is_dir() or Path("/usr/share/kwin/scripts/krohnkite").is_dir()
-if not krohnkite:
-    print("  ! Krohnkite not found, windows will not tile automatically")
-    plugins.pop("krohnkiteEnabled")
 
 for group, settings in {**kwin, "Plugins": plugins}.items():
     for key, value in settings.items():
         write("kwinrc", group, key, value)
 
 rules = json.loads((ROOT / "config/window-rules.json").read_text())
-if not krohnkite:
-    rules = [r for r in rules if "maximizehoriz" not in r["settings"]]
 for rule in rules:
     for key, value in rule["settings"].items():
         write("kwinrulesrc", rule["id"], key, value)

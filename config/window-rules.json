@@ -21,17 +21,5 @@
       "opacityinactiverule": "2",
       "wmclasscomplete": "true"
     }
-  },
-  {
-    "id": "e02f1354-d886-4e46-92d5-7231b164f43a",
-    "settings": {
-      "Description": "Start windows unmaximized so tiling can place them",
-      "maximizehoriz": "false",
-      "maximizehorizrule": "3",
-      "maximizevert": "false",
-      "maximizevertrule": "3",
-      "types": "1",
-      "wmclassmatch": "0"
-    }
   }
 ]

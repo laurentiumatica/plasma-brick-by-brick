@@ -1,0 +1,50 @@
+{
+  "kwinrc": {
+    "Script-krohnkite": {
+      "binaryTreeLayoutEnabled": "true",
+      "binaryTreeLayoutOrder": "2",
+      "cascadeLayoutEnabled": "false",
+      "columnsLayoutEnabled": "false",
+      "dockBorderColor": "240,140,27,230",
+      "dockFrameColor": "240,140,27,77",
+      "floatingLayoutEnabled": "true",
+      "floatingLayoutOrder": "3",
+      "monocleLayoutEnabled": "false",
+      "quarterLayoutEnabled": "true",
+      "quarterLayoutOrder": "1",
+      "screenGapBetween": "4",
+      "screenGapBottom": "4",
+      "screenGapLeft": "4",
+      "screenGapRight": "4",
+      "screenGapTop": "4",
+      "spiralLayoutEnabled": "false",
+      "spreadLayoutEnabled": "false",
+      "srfOvercapacityMode": "1",
+      "stackedLayoutEnabled": "false",
+      "stairLayoutEnabled": "false",
+      "threeColumnLayoutEnabled": "false",
+      "tileLayoutEnabled": "false",
+      "hideNewWindowsUntilTiled": "true"
+    },
+    "Script-evengaps": {
+      "Gap": "4"
+    }
+  },
+  "plugins": [
+    "krohnkite",
+    "evengaps",
+    "bricktiles"
+  ],
+  "rule": {
+    "id": "e02f1354-d886-4e46-92d5-7231b164f43a",
+    "settings": {
+      "Description": "Start windows unmaximized so tiling can place them",
+      "maximizehoriz": "false",
+      "maximizehorizrule": "3",
+      "maximizevert": "false",
+      "maximizevertrule": "3",
+      "types": "1",
+      "wmclassmatch": "0"
+    }
+  }
+}

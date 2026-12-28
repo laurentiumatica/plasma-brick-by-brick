@@ -1,18 +1,26 @@
 #!/usr/bin/env bash
 # Installs the Brick by Brick setup for KDE Plasma 6.
-#   ./install.sh            widgets, styles, colours, window borders, blur, tiling, shortcuts
+#   ./install.sh            widgets, styles, colours, window borders, blur
 #   ./install.sh --panels   the same, plus four new panels (existing panels are kept)
+#   ./install.sh --tiling   the same, plus automatic tiling (needs Krohnkite)
 #   ./install.sh --pick     only installs the parts; choose them yourself in System Settings
 set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")"
 panels=no
+tiling=no
 pick=no
-case "${1:-}" in
-    "") ;;
-    --panels) panels=yes ;;
-    --pick) pick=yes ;;
-    *) sed -n '2,5p' "$0"; exit 1 ;;
-esac
+for option in "$@"; do
+    case "$option" in
+        --panels) panels=yes ;;
+        --tiling) tiling=yes ;;
+        --pick) pick=yes ;;
+        *) sed -n '2,6p' "$0"; exit 1 ;;
+    esac
+done
+if [ "$pick" = yes ] && [ "$panels$tiling" != nono ]; then
+    echo "--pick changes no settings, so it does not go together with --panels or --tiling" >&2
+    exit 1
+fi
 
 config="${XDG_CONFIG_HOME:-$HOME/.config}"
 data="${XDG_DATA_HOME:-$HOME/.local/share}"
@@ -97,8 +105,9 @@ package() { # type, folder
 }
 for p in plasmoids/*; do package Plasma/Applet "$p"; done
 python3 tools/install_panel_templates.py || warn "the panels were not added to the Add Panel menu"
-package KWin/Script kwin-scripts/evengaps
-package KWin/Effect kwin-effects/bricktiles
+# These two only help the tiling: updated if they are there already
+if [ "$tiling" = yes ] || [ -d "$data/kwin/scripts/evengaps" ]; then package KWin/Script kwin-scripts/evengaps; fi
+if [ "$tiling" = yes ] || [ -d "$data/kwin/effects/bricktiles" ]; then package KWin/Effect kwin-effects/bricktiles; fi
 mkdir -p "$data/plasma/desktoptheme"
 cp -r desktoptheme/BrickByBrick "$data/plasma/desktoptheme/"
 [ "$pick" = yes ] || plasma-apply-desktoptheme BrickByBrick >/dev/null || warn "could not switch to the Brick by Brick style"
@@ -136,7 +145,7 @@ if [ "$pick" = yes ]; then
     start_helpers
     echo "Done. Log out and back in, then choose Brick by Brick in System Settings: Global Theme for everything,"
     echo "or Colours, Application Style, Plasma Style, Icons, Splash Screen and Wallpaper one by one."
-    echo "Window borders, blur, tiling and shortcuts are not part of a global theme: run ./install.sh for those."
+    echo "Window borders and blur are not part of a global theme: run ./install.sh for those."
     exit 0
 fi
 
@@ -149,13 +158,13 @@ for f in gtk-3.0/gtk.css gtk-4.0/gtk.css; do
 done
 
 echo "Applying settings"
-if [ -d "$data/kwin/scripts/krohnkite" ]; then python3 tools/patch_krohnkite.py || warn "Krohnkite was left as it is"; fi
 [ -f "$config/breezerc" ] || cp config/breezerc "$config/breezerc"
 kwriteconfig6 --file breezerc --group Common --key ShadowSize ShadowNone # shadows would fall onto the next screen
 python3 tools/apply_settings.py
 "$qdbus" org.kde.KWin /KWin org.kde.KWin.reconfigure >/dev/null 2>&1 || warn "KWin did not reload; log out and back in"
-sleep 2
-python3 tools/apply_shortcuts.py || warn "shortcuts were not set; see README"
+if [ "$tiling" = yes ]; then
+    python3 tools/tiling.py on --no-backup || warn "automatic tiling was not switched on; see README"
+fi
 
 if [ -d "$data/icons/YAMIS" ] || [ -d "$HOME/.icons/YAMIS" ] || [ -d /usr/share/icons/YAMIS ]; then
     for c in /usr/libexec/plasma-changeicons /usr/lib/plasma-changeicons /usr/lib/*/libexec/plasma-changeicons; do
