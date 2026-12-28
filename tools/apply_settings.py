@@ -25,11 +25,7 @@ def effect_installed(name):
 kwin = json.loads((ROOT / "config/kwin.json").read_text())
 plugins = kwin.pop("Plugins")
 
-# Never switch on something that is missing, or switch off KDE's blur without a replacement
-if not effect_installed("better_blur_dx"):
-    print("  ! Better Blur DX not found, keeping KDE's own blur")
-    plugins.pop("better_blur_dxEnabled")
-    plugins.pop("blurEnabled")
+# Never switch on something that is missing
 if not effect_installed("shapecorners"):
     print("  ! KDE Rounded Corners not found, windows will have no coloured border")
     plugins.pop("kwin4_effect_shapecornersEnabled")

@@ -1,0 +1,12 @@
+{
+  "Effect-better-blur-dx": {
+    "BlurDecorations": "true",
+    "BlurMatching": "false",
+    "BlurNonMatching": "true",
+    "BlurStrength": "12",
+    "CornerRadius": "4",
+    "NoiseStrength": "2",
+    "Saturation": "174",
+    "WindowClasses": "xwaylandvideobridge\nplasmashell"
+  }
+}

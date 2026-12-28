@@ -1,27 +1,30 @@
 #!/usr/bin/env bash
 # Installs the Brick by Brick setup for KDE Plasma 6.
-#   ./install.sh                widgets, styles, colours, window borders, blur
+#   ./install.sh                widgets, styles, colours, window borders, transparency
 #   ./install.sh --panels       the same, plus four new panels (existing panels are kept)
 #   ./install.sh --tiling       the same, plus automatic tiling (needs Krohnkite)
 #   ./install.sh --music-bars   the same, plus bars in the top panel that move with the music
+#   ./install.sh --better-blur  the same, plus Better Blur behind every window (needs Better Blur DX)
 #   ./install.sh --pick         only installs the parts; choose them yourself in System Settings
 set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")"
 panels=no
 tiling=no
 music=no
+blur=no
 pick=no
 for option in "$@"; do
     case "$option" in
         --panels) panels=yes ;;
         --tiling) tiling=yes ;;
         --music-bars) music=yes ;;
+        --better-blur) blur=yes ;;
         --pick) pick=yes ;;
-        *) sed -n '2,7p' "$0"; exit 1 ;;
+        *) sed -n '2,8p' "$0"; exit 1 ;;
     esac
 done
-if [ "$pick" = yes ] && [ "$panels$tiling$music" != nonono ]; then
-    echo "--pick changes no settings, so it does not go together with --panels, --tiling or --music-bars" >&2
+if [ "$pick" = yes ] && [ "$panels$tiling$music$blur" != nononono ]; then
+    echo "--pick changes no settings, so it does not go together with --panels, --tiling, --music-bars or --better-blur" >&2
     exit 1
 fi
 
@@ -146,7 +149,7 @@ if [ "$pick" = yes ]; then
     start_helpers
     echo "Done. Log out and back in, then choose Brick by Brick in System Settings: Global Theme for everything,"
     echo "or Colours, Application Style, Plasma Style, Icons, Splash Screen and Wallpaper one by one."
-    echo "Window borders and blur are not part of a global theme: run ./install.sh for those."
+    echo "Window borders and transparency are not part of a global theme: run ./install.sh for those."
     exit 0
 fi
 
@@ -165,6 +168,9 @@ python3 tools/apply_settings.py
 "$qdbus" org.kde.KWin /KWin org.kde.KWin.reconfigure >/dev/null 2>&1 || warn "KWin did not reload; log out and back in"
 if [ "$tiling" = yes ]; then
     python3 tools/tiling.py on --no-backup || warn "automatic tiling was not switched on; see README"
+fi
+if [ "$blur" = yes ]; then
+    python3 tools/better_blur.py on --no-backup || warn "Better Blur was not switched on; see README"
 fi
 
 if [ -d "$data/icons/YAMIS" ] || [ -d "$HOME/.icons/YAMIS" ] || [ -d /usr/share/icons/YAMIS ]; then

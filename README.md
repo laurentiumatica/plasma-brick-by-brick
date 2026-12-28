@@ -8,7 +8,7 @@ A KDE Plasma 6 setup where everything sits in outlined "bricks", in the accent c
 
 - **Top panel:** clock, power button, network, Bluetooth, microphone, CPU, RAM, volume, brightness, battery, notifications, tray, and bars that move with the music if you want them
 - **Dock:** virtual desktops, apps, music controls
-- **Windows:** borders in the accent colour, transparency (85% active, 75% inactive) with blur, and automatic tiling if you want it
+- **Windows:** borders in the accent colour, transparency (85% active, 75% inactive), and blur behind every window or automatic tiling if you want them
 - **Apps:** buttons, fields, sliders, menus and popups drawn as bricks, no separator lines, the same corners everywhere
 - **One colour:** everything follows the accent colour you pick in System Settings
 
@@ -22,17 +22,16 @@ They are other people's projects, so they are not included here. The versions ar
 |---|---|---|
 | [Panel Colorizer](https://github.com/luisbocanegra/plasma-panel-colorizer) | 8.3.0 | panel colours and borders |
 | [KDE Rounded Corners](https://github.com/matinlotfali/KDE-Rounded-Corners) | 0.11.0 | window borders |
-| Better Blur DX | 2.6.0 | blur |
+| Better Blur DX | 2.6.0 | blur behind every window, optional |
 | [Krohnkite](https://codeberg.org/anametologin/Krohnkite) | 0.9.11.1 | automatic tiling, optional |
 | YAMIS icons by dirn | | monochrome icons |
 | [JetBrainsMonoNL Nerd Font](https://www.nerdfonts.com) | | clock text and symbol |
 
-On Fedora, the two desktop effects come from COPR:
+On Fedora, KDE Rounded Corners comes from COPR:
 
 ```sh
-sudo dnf copr enable infinality/kwin-effects-better-blur-dx
 sudo dnf copr enable matinlotfali/KDE-Rounded-Corners
-sudo dnf install kwin-effects-better-blur-dx kwin-effect-roundcorners
+sudo dnf install kwin-effect-roundcorners
 ```
 
 Some parts need extra packages. Without them the rest still works:
@@ -46,14 +45,15 @@ Some parts need extra packages. Without them the rest still works:
 ## Install
 
 ```sh
-./install.sh                # everything except the panels, the tiling and the music bars
+./install.sh                # everything except the optional parts below
 ./install.sh --panels       # also adds the four panels
 ./install.sh --tiling       # also switches on automatic tiling
 ./install.sh --music-bars   # also adds bars to the top panel that move with the music
+./install.sh --better-blur  # also blurs what is behind every window
 ./install.sh --pick         # only installs the parts, so you can choose them in System Settings
 ```
 
-`--panels`, `--tiling` and `--music-bars` can be used together.
+All of these except `--pick` can be used together.
 
 The script first copies your current settings to `~/.config/brick-by-brick-backup-<date>`. Anything missing from the list above is skipped with a warning. Log out and back in afterwards.
 
@@ -68,7 +68,7 @@ After `./install.sh --pick`, log out and back in. Then in **System Settings > Co
 - **Global Theme > Brick by Brick** applies everything at once. Tick the desktop layout option to get the panels too; this replaces your current panels.
 - Or choose single parts on their own pages: **Colours**, **Application Style**, **Plasma Style**, **Icons** (YAMIS), **Splash Screen**. The wallpaper is on the **Wallpaper** page.
 
-The first install fetches Panel Colorizer and the YAMIS icons from the KDE Store. Window borders, blur and tiling can't be part of a KDE global theme, so those need `./install.sh`.
+The first install fetches Panel Colorizer and the YAMIS icons from the KDE Store. Window borders, transparency, Better Blur and tiling can't be part of a KDE global theme, so those need `./install.sh`.
 
 `tools/package.sh` packs each part into `dist/`, for the KDE Store or for "Install from File". The application style is compiled, so it always needs the installer.
 
@@ -103,6 +103,21 @@ Installing again keeps your choice. Earlier versions of this theme always switch
 
 The full list is in `config/shortcuts.json`. Keys already used by something else are skipped.
 
+## Better Blur
+
+Off by default. KDE's own blur only works behind windows that ask for it, such as the panels, so the wallpaper shows sharply through most apps. Better Blur DX blurs what is behind every window, which makes text easier to read over a busy background. Over a dark wallpaper it can make windows look almost solid.
+
+Install it first (on Fedora, from COPR), then switch at any time:
+
+```sh
+sudo dnf copr enable infinality/kwin-effects-better-blur-dx
+sudo dnf install kwin-effects-better-blur-dx
+python3 tools/better_blur.py on
+python3 tools/better_blur.py off
+```
+
+Installing again keeps your choice. Earlier versions of this theme always switched Better Blur on, so use `off` if you don't want it.
+
 ## Music bars
 
 Off by default. They sit in the middle of the top panel and move while a media player is playing. A small background service (about 25 MB of memory) reads what your speakers play, not the microphone, and saves nothing.
@@ -134,6 +149,7 @@ The panels restart for a moment. Installing again keeps your choice. Earlier ver
 | `tools/patch_krohnkite.py` | the changes to Krohnkite |
 | `tools/tiling.py` | switches automatic tiling on or off |
 | `tools/music_bars.py` | switches the music bars on or off |
+| `tools/better_blur.py` | switches between Better Blur and KDE's own blur |
 | `tools/install_panel_templates.py` | the panels in the Add Panel menu |
 | `kwin-effects/bricktiles/` | for tiling: windows fade in softly when it changes |
 | `desktoptheme/BrickByBrick/` | Plasma style: dock bricks, popups, buttons, sliders |
@@ -141,7 +157,7 @@ The panels restart for a moment. Installing again keeps your choice. Earlier ver
 | `color-schemes/` | dark colours without separator lines |
 | `app-style/` | the style for KDE apps such as Dolphin (C++) |
 | `session/` | helpers that sync the accent colour and feed the optional music bars |
-| `config/` | window effects, tiling, window rules, shortcuts |
+| `config/` | window effects, Better Blur, tiling, window rules, shortcuts |
 | `panels/` | panel layout and colours |
 | `tools/` | used by `install.sh`; `build_plasma_theme.py` redraws the Plasma style from Breeze |
 
