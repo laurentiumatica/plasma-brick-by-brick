@@ -1,4 +1,4 @@
-// 1. Maximised windows keep a gap to the panels and screen edges, the same as between tiles
+// 1. Maximised windows, and windows snapped to a screen edge or corner, keep a gap to the panels and screen edges, the same as between tiles
 // With automatic tiling it also helps with the windows the tiling script leaves alone:
 //  2. a maximised window goes back to being a tile when another window needs a place next to it
 //  3. an app whose tile is too small for it floats in the middle of its own screen,
@@ -22,6 +22,14 @@ function evenGap(w) {
     // Only correct the full-size geometry KWin sets itself, so an app that refuses the size cannot cause a loop
     if (!(near(g.x, a.x) && near(g.y, a.y))) return;
     w.frameGeometry = t;
+}
+
+// KWin has its own gap for snapped windows, normally 0. The layouts made in KDE's tile editor have their own setting
+function snapGap(w) {
+    if (!usable(w) || !w.tile) return;
+    let root = w.tile;
+    while (root.parent) root = root.parent;
+    if (String(root).indexOf("QuickRootTile") >= 0 && root.padding !== gap) root.padding = gap;
 }
 
 // w just arrived on this screen: maximised neighbours would cover it, so they become tiles again
@@ -68,11 +76,13 @@ function watch(w) {
     if (!w.normalWindow) return;
     const f = () => { evenGap(w); floatIfTooBig(w); };
     w.maximizedChanged.connect(() => maximised(w));
+    w.tileChanged.connect(() => snapGap(w));
     w.frameGeometryChanged.connect(f);
     w.fullScreenChanged.connect(f);
     w.minimizedChanged.connect(() => { makeRoom(w); f(); });
     w.outputChanged.connect(() => { makeRoom(w); f(); });
     w.desktopsChanged.connect(() => makeRoom(w));
+    snapGap(w);
     f();
 }
 
