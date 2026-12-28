@@ -1,24 +1,27 @@
 #!/usr/bin/env bash
 # Installs the Brick by Brick setup for KDE Plasma 6.
-#   ./install.sh            widgets, styles, colours, window borders, blur
-#   ./install.sh --panels   the same, plus four new panels (existing panels are kept)
-#   ./install.sh --tiling   the same, plus automatic tiling (needs Krohnkite)
-#   ./install.sh --pick     only installs the parts; choose them yourself in System Settings
+#   ./install.sh                widgets, styles, colours, window borders, blur
+#   ./install.sh --panels       the same, plus four new panels (existing panels are kept)
+#   ./install.sh --tiling       the same, plus automatic tiling (needs Krohnkite)
+#   ./install.sh --music-bars   the same, plus bars in the top panel that move with the music
+#   ./install.sh --pick         only installs the parts; choose them yourself in System Settings
 set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")"
 panels=no
 tiling=no
+music=no
 pick=no
 for option in "$@"; do
     case "$option" in
         --panels) panels=yes ;;
         --tiling) tiling=yes ;;
+        --music-bars) music=yes ;;
         --pick) pick=yes ;;
-        *) sed -n '2,6p' "$0"; exit 1 ;;
+        *) sed -n '2,7p' "$0"; exit 1 ;;
     esac
 done
-if [ "$pick" = yes ] && [ "$panels$tiling" != nono ]; then
-    echo "--pick changes no settings, so it does not go together with --panels or --tiling" >&2
+if [ "$pick" = yes ] && [ "$panels$tiling$music" != nonono ]; then
+    echo "--pick changes no settings, so it does not go together with --panels, --tiling or --music-bars" >&2
     exit 1
 fi
 
@@ -33,21 +36,17 @@ for c in qdbus-qt6 qdbus6; do command -v "$c" >/dev/null && { qdbus=$c; break; }
 [ -n "$qdbus" ] || { echo "Missing command: qdbus-qt6 or qdbus6" >&2; exit 1; }
 
 start_helpers() {
-    echo "Starting the accent colour and music helpers"
-    cp session/sync-accent.sh session/visualiser.py "$data/brick-by-brick/"
-    cp session/brick-by-brick-* "$config/systemd/user/"
+    echo "Starting the accent colour helper"
+    cp session/sync-accent.sh "$data/brick-by-brick/"
+    cp session/brick-by-brick-accent.* "$config/systemd/user/"
     rm -f "${XDG_STATE_HOME:-$HOME/.local/state}/brick-by-brick-accent" # so the colour is copied again
     "$data/brick-by-brick/sync-accent.sh" >/dev/null || warn "the accent colour was not copied everywhere; log out and back in"
-    if ! gst-inspect-1.0 spectrum >/dev/null 2>&1 || ! gst-inspect-1.0 pipewiresrc >/dev/null 2>&1 || ! python3 -c 'import gi; gi.require_version("Gst", "1.0")' 2>/dev/null; then
-        warn "GStreamer parts are missing, so the music bars will not move; see README"
-    fi
     if systemctl --user daemon-reload; then
         systemctl --user enable --now brick-by-brick-accent.path 2>/dev/null || warn "could not start the accent colour helper"
-        systemctl --user enable brick-by-brick-visualiser.service 2>/dev/null || true
-        systemctl --user restart brick-by-brick-visualiser.service || warn "could not start the music helper"
     else
-        warn "systemd is not available: the accent colour and music helpers will not run"
+        warn "systemd is not available: the accent colour helper will not run"
     fi
+    python3 tools/music_bars.py update || warn "the music bars were not updated"
 }
 
 backup="$config/brick-by-brick-backup-$(date +%Y%m%d-%H%M%S)"
@@ -103,7 +102,9 @@ echo "Installing widgets"
 package() { # type, folder
     kpackagetool6 -t "$1" -u "$2" >/dev/null 2>&1 || kpackagetool6 -t "$1" -i "$2" >/dev/null || warn "could not install $2"
 }
-for p in plasmoids/*; do package Plasma/Applet "$p"; done
+for p in plasmoids/*; do
+    [ "$p" = plasmoids/local.visualbricks ] || package Plasma/Applet "$p" # the music bars are optional, see tools/music_bars.py
+done
 python3 tools/install_panel_templates.py || warn "the panels were not added to the Add Panel menu"
 # These two only help the tiling: updated if they are there already
 if [ "$tiling" = yes ] || [ -d "$data/kwin/scripts/evengaps" ]; then package KWin/Script kwin-scripts/evengaps; fi
@@ -179,4 +180,8 @@ if [ "$panels" = yes ]; then
     python3 tools/apply_panels.py "$qdbus"
 fi
 start_helpers
+if [ "$music" = yes ]; then
+    echo "Adding the music bars"
+    python3 tools/music_bars.py on --no-backup || warn "the music bars were not added; see README"
+fi
 echo "Done. Log out and back in to finish."

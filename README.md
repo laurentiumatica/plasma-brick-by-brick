@@ -6,7 +6,7 @@
 
 A KDE Plasma 6 setup where everything sits in outlined "bricks", in the accent colour you choose, with `[ brackets ]`: the top panel, the dock, and every window. Inspired by PewDiePie's Linux theme.
 
-- **Top panel:** clock, power button, network, Bluetooth, microphone, CPU, RAM, bars that move with the music, volume, brightness, battery, notifications, tray
+- **Top panel:** clock, power button, network, Bluetooth, microphone, CPU, RAM, volume, brightness, battery, notifications, tray, and bars that move with the music if you want them
 - **Dock:** virtual desktops, apps, music controls
 - **Windows:** borders in the accent colour, transparency (85% active, 75% inactive) with blur, and automatic tiling if you want it
 - **Apps:** buttons, fields, sliders, menus and popups drawn as bricks, no separator lines, the same corners everywhere
@@ -41,18 +41,19 @@ Some parts need extra packages. Without them the rest still works:
 |---|---|
 | `python3-dbus` | automatic tiling |
 | `gcc-c++ qt6-qtbase-devel` | building the style for KDE apps |
-| `python3-gobject gstreamer1-plugins-good pipewire-gstreamer` | music bars |
+| `python3-gobject gstreamer1-plugins-good pipewire-gstreamer` | music bars, optional |
 
 ## Install
 
 ```sh
-./install.sh            # everything except the panels and the tiling
-./install.sh --panels   # also adds the four panels
-./install.sh --tiling   # also switches on automatic tiling
-./install.sh --pick     # only installs the parts, so you can choose them in System Settings
+./install.sh                # everything except the panels, the tiling and the music bars
+./install.sh --panels       # also adds the four panels
+./install.sh --tiling       # also switches on automatic tiling
+./install.sh --music-bars   # also adds bars to the top panel that move with the music
+./install.sh --pick         # only installs the parts, so you can choose them in System Settings
 ```
 
-`--panels` and `--tiling` can be used together.
+`--panels`, `--tiling` and `--music-bars` can be used together.
 
 The script first copies your current settings to `~/.config/brick-by-brick-backup-<date>`. Anything missing from the list above is skipped with a warning. Log out and back in afterwards.
 
@@ -102,6 +103,17 @@ Installing again keeps your choice. Earlier versions of this theme always switch
 
 The full list is in `config/shortcuts.json`. Keys already used by something else are skipped.
 
+## Music bars
+
+Off by default. They sit in the middle of the top panel and move while a media player is playing. A small background service (about 25 MB of memory) reads what your speakers play, not the microphone, and saves nothing.
+
+```sh
+python3 tools/music_bars.py on
+python3 tools/music_bars.py off
+```
+
+The panels restart for a moment. Installing again keeps your choice. Earlier versions of this theme always added the bars, so use `off` if you don't want them.
+
 ## Good to know
 
 - **Colour:** it uses your accent colour. If you have not chosen one, it starts in orange (`#ffaa00`).
@@ -109,7 +121,6 @@ The full list is in `config/shortcuts.json`. Keys already used by something else
 - **Krohnkite:** switching the tiling on makes small changes to your copy of Krohnkite: the binary tree splits the biggest tile, windows too big for a tile float, and the drag preview follows the accent colour. Updating Krohnkite removes them; `python3 tools/patch_krohnkite.py` puts them back and `--undo` takes them out.
 - **Terminals** can have their own transparency on top of the 85/75. In Konsole, set the colour scheme's transparency to 0% to match the other windows.
 - **Copying a panel** to another screen works: the copy fixes its own colours and sizes after a second or two.
-- **Music bars** move while a media player is playing. A small background service reads what your speakers play, not the microphone, and saves nothing. To turn it off: `systemctl --user disable --now brick-by-brick-visualiser.service`.
 - **After a big Qt update,** run `app-style/build.sh` again if apps go back to the normal Breeze look.
 - **The panel bricks need a system tray** on the same panel, because they open its popups.
 - **Claude's dock icon:** YAMIS has it as `claude.svg`, but the app asks for `claude-desktop`. In the icon folder's `apps/scalable`, run `ln -s claude.svg claude-desktop.svg`.
@@ -118,17 +129,18 @@ The full list is in `config/shortcuts.json`. Keys already used by something else
 
 | Folder | Contents |
 |---|---|
-| `plasmoids/` | panel bricks, clock, desktop buttons, music controls, music bars |
+| `plasmoids/` | panel bricks, clock, desktop buttons, music controls, music bars (optional) |
 | `kwin-scripts/evengaps/` | for tiling: keeps a gap around maximized windows, tiles them again when another window opens, and floats apps too big for their tile |
 | `tools/patch_krohnkite.py` | the changes to Krohnkite |
 | `tools/tiling.py` | switches automatic tiling on or off |
+| `tools/music_bars.py` | switches the music bars on or off |
 | `tools/install_panel_templates.py` | the panels in the Add Panel menu |
 | `kwin-effects/bricktiles/` | for tiling: windows fade in softly when it changes |
 | `desktoptheme/BrickByBrick/` | Plasma style: dock bricks, popups, buttons, sliders |
 | `global-theme/`, `wallpapers/` | the global theme with its splash screen, and the wallpaper |
 | `color-schemes/` | dark colours without separator lines |
 | `app-style/` | the style for KDE apps such as Dolphin (C++) |
-| `session/` | helpers that sync the accent colour and feed the music bars |
+| `session/` | helpers that sync the accent colour and feed the optional music bars |
 | `config/` | window effects, tiling, window rules, shortcuts |
 | `panels/` | panel layout and colours |
 | `tools/` | used by `install.sh`; `build_plasma_theme.py` redraws the Plasma style from Breeze |

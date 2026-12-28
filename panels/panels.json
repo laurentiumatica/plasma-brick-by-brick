@@ -54,7 +54,7 @@
         "config": {}
       },
       {
-        "type": "local.visualbricks",
+        "type": "org.kde.plasma.panelspacer",
         "config": {}
       },
       {
@@ -182,7 +182,7 @@
         "config": {}
       },
       {
-        "type": "local.visualbricks",
+        "type": "org.kde.plasma.panelspacer",
         "config": {}
       },
       {

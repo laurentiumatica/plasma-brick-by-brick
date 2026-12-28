@@ -39,7 +39,7 @@ def metadata(plugin, name, description):
 
 
 add = (ROOT / "tools/add_panel.js").read_text()
-write("brickbybrick.toppanel", metadata("brickbybrick.toppanel", "Brick by Brick Top Panel", "Clock, buttons, meters and music bars in bricks"),
+write("brickbybrick.toppanel", metadata("brickbybrick.toppanel", "Brick by Brick Top Panel", "Clock, buttons and meters in bricks"),
       add + panel("topPanel", "monitor-top") + "addPanel(topPanel, JSON.parse(topPanelLook));\n")
 write("brickbybrick.dock", metadata("brickbybrick.dock", "Brick by Brick Dock", "Apps, desktops and music controls in bricks"),
       add + panel("dockPanel", "monitor-dock") + "addPanel(dockPanel, JSON.parse(dockPanelLook));\n")
