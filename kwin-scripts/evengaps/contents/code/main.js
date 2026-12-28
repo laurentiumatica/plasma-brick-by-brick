@@ -1,9 +1,11 @@
-// Helps the tiling script with the windows it leaves alone:
-//  1. maximised windows keep the same gap as tiles
+// 1. Maximised windows keep a gap to the panels and screen edges, the same as between tiles
+// With automatic tiling it also helps with the windows the tiling script leaves alone:
 //  2. a maximised window goes back to being a tile when another window needs a place next to it
 //  3. an app whose tile is too small for it floats in the middle of its own screen,
 //     instead of sticking out onto the next one
-const gap = Number(readConfig("Gap", 5));
+const gap = Number(readConfig("Gap", 4));
+// Without automatic tiling only the gaps are wanted: 2 and 3 would un-maximise or float ordinary windows
+const tiling = String(readConfig("Tiling", false)) === "true";
 const near = (a, b) => Math.abs(a - b) < 1;
 const usable = w => w && !w.deleted && w.normalWindow && w.resourceClass !== "xwaylandvideobridge";
 const tileable = w => usable(w) && !w.fullScreen && !w.minimized && !w.transient && w.resizeable;
@@ -24,7 +26,7 @@ function evenGap(w) {
 
 // w just arrived on this screen: maximised neighbours would cover it, so they become tiles again
 function makeRoom(w) {
-    if (!tileable(w)) return;
+    if (!tiling || !tileable(w)) return;
     const others = workspace.stackingOrder.filter(o => o !== w && tileable(o) && together(o, w));
     others.filter(o => o.maximizeMode !== 0).forEach(o => o.setMaximize(false, false));
     if (others.length && w.maximizeMode !== 0) w.setMaximize(false, false);
@@ -47,7 +49,7 @@ function centre(w) {
 
 function floatIfTooBig(w) {
     // Krohnkite keeps its tiles below other windows, so keepBelow means "is a tile"
-    if (floated.has(w) || !tileable(w) || !w.keepBelow || w.move || w.resize || w.maximizeMode !== 0) return;
+    if (!tiling || floated.has(w) || !tileable(w) || !w.keepBelow || w.move || w.resize || w.maximizeMode !== 0) return;
     const a = workspace.clientArea(KWin.MaximizeArea, w), g = w.frameGeometry;
     if (g.x + g.width <= a.x + a.width + 1 && g.y + g.height <= a.y + a.height + 1) return;
     // Only when the app itself is the reason, and not while a slow app is still resizing

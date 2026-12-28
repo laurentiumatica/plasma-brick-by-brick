@@ -100,6 +100,18 @@ def scripting(bus):
     return dbus.Interface(bus.get_object("org.kde.KWin", "/Scripting"), "org.kde.kwin.Scripting")
 
 
+def update_gaps(on):
+    """The gap script runs without tiling too, but then it only keeps the gaps."""
+    folder = str(ROOT / "kwin-scripts/evengaps")
+    for action in ("-u", "-i"):
+        if subprocess.run(["kpackagetool6", "-t", "KWin/Script", action, folder], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
+            break
+    else:
+        print("  ! the gap script could not be installed")
+    write("kwinrc", "Script-evengaps", "Tiling", "true" if on else "false")
+    write("kwinrc", "Plugins", "evengapsEnabled", "true")
+
+
 def release_windows(scripts, bus):
     """Krohnkite keeps its tiles below other windows, and leaves them there when it stops."""
     code = 'workspace.stackingOrder.forEach(w => { if (w.normalWindow && w.keepBelow && w.resourceClass !== "xwaylandvideobridge") w.keepBelow = false; });'
@@ -124,18 +136,19 @@ def main():
     bus = dbus.SessionBus()
     kwin = dbus.Interface(bus.get_object("org.kde.KWin", "/KWin"), "org.kde.KWin")
     if on:
-        for kind, name in (("Script", "evengaps"), ("Effect", "bricktiles")):
-            if not installed(kind.lower() + "s", name):
-                subprocess.run(["kpackagetool6", "-t", f"KWin/{kind}", "-i", str(ROOT / f"kwin-{kind.lower()}s" / name)], check=True, stdout=subprocess.DEVNULL)
+        if not installed("effects", "bricktiles"):
+            subprocess.run(["kpackagetool6", "-t", "KWin/Effect", "-i", str(ROOT / "kwin-effects/bricktiles")], check=True, stdout=subprocess.DEVNULL)
         if (DATA / "kwin/scripts/krohnkite").is_dir() and subprocess.run([sys.executable, str(ROOT / "tools/patch_krohnkite.py")]).returncode:
             print("  ! Krohnkite was left as it is")
         for group, settings in TILING["kwinrc"].items():
             for key, value in settings.items():
                 write("kwinrc", group, key, value)
         set_plugins(True)
+        update_gaps(True)
         set_rule(True)
-        kwin.reconfigure()
         scripts = scripting(bus)
+        scripts.unloadScript("evengaps") # it reads its settings when it starts
+        kwin.reconfigure()
         for second in range(40): # KWin can take about 20 seconds to notice a script that was just installed
             time.sleep(1)
             scripts.start()
@@ -153,6 +166,7 @@ def main():
     else:
         Shortcuts(bus).switch(False)
         set_plugins(False)
+        update_gaps(False)
         set_rule(False)
         kwin.reconfigure()
         effects(bus).unloadEffect("bricktiles")
@@ -162,6 +176,7 @@ def main():
         for _ in range(2): # Krohnkite can still be busy with a last change
             time.sleep(1)
             release_windows(scripts, bus)
+        scripts.start() # the gap script, now for the gaps only
         print("Automatic tiling is off, KDE manages the windows")
 
 

@@ -34,6 +34,9 @@ for group, settings in {**kwin, "Plugins": plugins}.items():
     for key, value in settings.items():
         write("kwinrc", group, key, value)
 
+# The gap script does more when the tiling is on, see tools/tiling.py
+write("kwinrc", "Script-evengaps", "Tiling", "true" if read("kwinrc", "Plugins", "krohnkiteEnabled") == "true" else "false")
+
 rules = json.loads((ROOT / "config/window-rules.json").read_text())
 for rule in rules:
     for key, value in rule["settings"].items():

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Installs the Brick by Brick setup for KDE Plasma 6.
-#   ./install.sh                widgets, styles, colours, window borders, transparency
+#   ./install.sh                widgets, styles, colours, window borders, transparency, gaps
 #   ./install.sh --panels       the same, plus four new panels (existing panels are kept)
 #   ./install.sh --tiling       the same, plus automatic tiling (needs Krohnkite)
 #   ./install.sh --music-bars   the same, plus bars in the top panel that move with the music
@@ -109,8 +109,8 @@ for p in plasmoids/*; do
     [ "$p" = plasmoids/local.visualbricks ] || package Plasma/Applet "$p" # the music bars are optional, see tools/music_bars.py
 done
 python3 tools/install_panel_templates.py || warn "the panels were not added to the Add Panel menu"
-# These two only help the tiling: updated if they are there already
-if [ "$tiling" = yes ] || [ -d "$data/kwin/scripts/evengaps" ]; then package KWin/Script kwin-scripts/evengaps; fi
+package KWin/Script kwin-scripts/evengaps
+# This one only helps the tiling: updated if it is there already
 if [ "$tiling" = yes ] || [ -d "$data/kwin/effects/bricktiles" ]; then package KWin/Effect kwin-effects/bricktiles; fi
 mkdir -p "$data/plasma/desktoptheme"
 cp -r desktoptheme/BrickByBrick "$data/plasma/desktoptheme/"
@@ -149,7 +149,7 @@ if [ "$pick" = yes ]; then
     start_helpers
     echo "Done. Log out and back in, then choose Brick by Brick in System Settings: Global Theme for everything,"
     echo "or Colours, Application Style, Plasma Style, Icons, Splash Screen and Wallpaper one by one."
-    echo "Window borders and transparency are not part of a global theme: run ./install.sh for those."
+    echo "Window borders, transparency and gaps are not part of a global theme: run ./install.sh for those."
     exit 0
 fi
 
@@ -166,6 +166,8 @@ echo "Applying settings"
 kwriteconfig6 --file breezerc --group Common --key ShadowSize ShadowNone # shadows would fall onto the next screen
 python3 tools/apply_settings.py
 "$qdbus" org.kde.KWin /KWin org.kde.KWin.reconfigure >/dev/null 2>&1 || warn "KWin did not reload; log out and back in"
+"$qdbus" org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript evengaps >/dev/null 2>&1 || true # it may be an older version
+"$qdbus" org.kde.KWin /Scripting org.kde.kwin.Scripting.start >/dev/null 2>&1 || true
 if [ "$tiling" = yes ]; then
     python3 tools/tiling.py on --no-backup || warn "automatic tiling was not switched on; see README"
 fi

@@ -25,14 +25,10 @@
       "threeColumnLayoutEnabled": "false",
       "tileLayoutEnabled": "false",
       "hideNewWindowsUntilTiled": "true"
-    },
-    "Script-evengaps": {
-      "Gap": "4"
     }
   },
   "plugins": [
     "krohnkite",
-    "evengaps",
     "bricktiles"
   ],
   "rule": {

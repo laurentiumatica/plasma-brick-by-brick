@@ -8,7 +8,7 @@ A KDE Plasma 6 setup where everything sits in outlined "bricks", in the accent c
 
 - **Top panel:** clock, power button, network, Bluetooth, microphone, CPU, RAM, volume, brightness, battery, notifications, tray, and bars that move with the music if you want them
 - **Dock:** virtual desktops, apps, music controls
-- **Windows:** borders in the accent colour, transparency (85% active, 75% inactive), and blur behind every window or automatic tiling if you want them
+- **Windows:** borders in the accent colour, transparency (85% active, 75% inactive), a small gap around maximized ones, and blur behind every window or automatic tiling if you want them
 - **Apps:** buttons, fields, sliders, menus and popups drawn as bricks, no separator lines, the same corners everywhere
 - **One colour:** everything follows the accent colour you pick in System Settings
 
@@ -68,7 +68,7 @@ After `./install.sh --pick`, log out and back in. Then in **System Settings > Co
 - **Global Theme > Brick by Brick** applies everything at once. Tick the desktop layout option to get the panels too; this replaces your current panels.
 - Or choose single parts on their own pages: **Colours**, **Application Style**, **Plasma Style**, **Icons** (YAMIS), **Splash Screen**. The wallpaper is on the **Wallpaper** page.
 
-The first install fetches Panel Colorizer and the YAMIS icons from the KDE Store. Window borders, transparency, Better Blur and tiling can't be part of a KDE global theme, so those need `./install.sh`.
+The first install fetches Panel Colorizer and the YAMIS icons from the KDE Store. Window borders, transparency, gaps, Better Blur and tiling can't be part of a KDE global theme, so those need `./install.sh`.
 
 `tools/package.sh` packs each part into `dist/`, for the KDE Store or for "Install from File". The application style is compiled, so it always needs the installer.
 
@@ -78,7 +78,7 @@ The panels are made for a 2560x1440 monitor at 125% (screen 0) and a 2880x1800 l
 
 - **Screens:** `screen` in `panels/panels.json`. Panels for a screen that isn't connected are skipped.
 - **Border width and symbol size:** the panels adjust these to each screen's scaling by themselves. Window borders use 1.65 everywhere (`OutlineThickness` in `config/kwin.json`), which suits 125% and 175%.
-- **Gaps:** 4px between tiles, and panels are 44px high, because multiples of 4 are whole pixels at both 125% and 175%.
+- **Gaps:** 4px around maximized windows and between tiles (`Gap` in `config/kwin.json`, `screenGap...` in `config/tiling.json`), and panels are 44px high, because multiples of 4 are whole pixels at both 125% and 175%.
 - **Dock apps:** `launchers` in `panels/panels.json`.
 
 ## Automatic tiling
@@ -145,7 +145,7 @@ The panels restart for a moment. Installing again keeps your choice. Earlier ver
 | Folder | Contents |
 |---|---|
 | `plasmoids/` | panel bricks, clock, desktop buttons, music controls, music bars (optional) |
-| `kwin-scripts/evengaps/` | for tiling: keeps a gap around maximized windows, tiles them again when another window opens, and floats apps too big for their tile |
+| `kwin-scripts/evengaps/` | keeps a gap around maximized windows; with tiling on, it also tiles them again when another window opens, and floats apps too big for their tile |
 | `tools/patch_krohnkite.py` | the changes to Krohnkite |
 | `tools/tiling.py` | switches automatic tiling on or off |
 | `tools/music_bars.py` | switches the music bars on or off |

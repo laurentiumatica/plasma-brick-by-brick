@@ -19,7 +19,11 @@
     "Size": "4",
     "UseSquircleShape": "false"
   },
+  "Script-evengaps": {
+    "Gap": "4"
+  },
   "Plugins": {
+    "evengapsEnabled": "true",
     "kwin4_effect_shapecornersEnabled": "true",
     "magiclampEnabled": "true",
     "squashEnabled": "false"
